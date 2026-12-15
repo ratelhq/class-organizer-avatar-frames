@@ -17,8 +17,8 @@ def lofi():
 def gotham():
     b = head(palette())
     # searchlight sweeping the margin behind the head
-    b += ("<path d='M40 500 L150 470 L300 40 L120 30 Z' fill='#ffeec6' opacity='.20' filter='url(#b16)'/>")
-    b += ("<path d='M70 492 L160 468 L286 56 L150 44 Z' fill='#fff6dc' opacity='.14' filter='url(#b10)'/>")
+    b += ("<path d='M40 500 L150 470 L300 40 L120 30 Z' fill='#6f7a86' opacity='.30' filter='url(#b16)'/>")
+    b += ("<path d='M70 492 L160 468 L286 56 L150 44 Z' fill='#e8eef4' opacity='.22' filter='url(#b10)'/>")
     b += "</svg>"
 
     d = palette()
@@ -37,9 +37,9 @@ def gotham():
         f2 += f"<path d='M{x} 419 L{x} 468' stroke='#2f2c28' stroke-width='2.4' opacity='.5'/>"
         f2 += f"<path d='M{x+2} 419 L{x+2} 468' stroke='#c9c2b4' stroke-width='1.4' opacity='.25'/>"
     # gargoyle in the bottom left corner, sitting on the cornice
-    gx, gy = 96, 392
-    g = (f"M{gx-34} {gy} C{gx-40} {gy-34} {gx-18} {gy-52} {gx-2} {gy-50} "
-         f"C{gx+16} {gy-48} {gx+26} {gy-30} {gx+24} {gy-10} L{gx+32} {gy} Z")
+    gx, gy = 104, 394
+    g = (f"M{gx-46} {gy} C{gx-52} {gy-40} {gx-26} {gy-64} {gx-4} {gy-62} "
+         f"C{gx+20} {gy-60} {gx+34} {gy-38} {gx+32} {gy-12} L{gx+42} {gy} Z")
     f2 += piece(g, 'stone', shadow=6, occ=.5, hi=.45, sw=5)
     f2 += f"<path d='M{f(gx-18)} {f(gy-42)} L{f(gx-10)} {f(gy-34)}' stroke='#2f2c28' stroke-width='2.4' opacity='.6'/>"
     f2 += f"<path d='M{f(gx-2)} {f(gy-45)} L{f(gx+3)} {f(gy-36)}' stroke='#2f2c28' stroke-width='2.4' opacity='.6'/>"
@@ -172,15 +172,40 @@ def spider():
             mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
             cx, cy = mx + (hub[0] - mx) * .14, my + (hub[1] - my) * .14
             b += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
-                  f"stroke='#e9e4d6' stroke-width='{1.1 + .2*j:.2f}' opacity='{.5 - .05*j:.2f}'/>")
+                  f"stroke='#8b8272' stroke-width='{1.3 + .22*j:.2f}' opacity='{.62 - .06*j:.2f}'/>")
     for a in spokes:
         p, q = pts[(a, rs[0])], pts[(a, rs[-1])]
-        b += f"<path d='M{f(p[0])} {f(p[1])} L{f(q[0])} {f(q[1])}' fill='none' stroke='#e9e4d6' stroke-width='1.5' opacity='.45'/>"
+        b += f"<path d='M{f(p[0])} {f(p[1])} L{f(q[0])} {f(q[1])}' fill='none' stroke='#8b8272' stroke-width='1.7' opacity='.6'/>"
     for (x, y) in (pts[(22, 150)], pts[(48, 204)], pts[(22, 250)], pts[(74, 150)]):
         b += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.6' fill='#ffffff' opacity='.8'/>"
     b += "</svg>"
     d = palette()
     f2 = head(d)
+    f2 += "<defs><clipPath id='browclip'><rect x='0' y='0' width='512' height='206'/></clipPath></defs>"
+    # the web where it drapes over the hair, clipped so it never crosses the face
+    hub = (74, 60)
+    spokes2 = [-6, 20, 46, 72]
+    rings2 = [104, 150, 196, 242]
+    def sp(a, r):
+        return (hub[0] + r * math.cos(math.radians(a)), hub[1] + r * math.sin(math.radians(a)))
+    web = "<g clip-path='url(#browclip)'>"
+    for a in spokes2:
+        p0, p1 = sp(a, rings2[0]), sp(a, rings2[-1])
+        web += (f"<path d='M{f(p0[0])} {f(p0[1])} L{f(p1[0])} {f(p1[1])}' fill='none' "
+                f"stroke='#efe9da' stroke-width='1.5' opacity='.55'/>")
+    for i in range(len(spokes2) - 1):
+        for j, r in enumerate(rings2):
+            p, q = sp(spokes2[i], r), sp(spokes2[i + 1], r)
+            mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+            cx, cy = mx + (hub[0] - mx) * .16, my + (hub[1] - my) * .16
+            web += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
+                    f"stroke='#efe9da' stroke-width='{1.1 + .18*j:.2f}' opacity='{.46 - .05*j:.2f}'/>")
+    for r in (150, 196):
+        for a in spokes2[1:3]:
+            x, y = sp(a, r)
+            web += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.2' fill='#ffffff' opacity='.75'/>"
+    web += "</g>"
+    f2 += web
     sx, sy = 404, 150
     f2 += f"<path d='M{sx} 24 C{sx-4} 70 {sx+4} 110 {sx} 138' fill='none' stroke='#efe9da' stroke-width='1.6' opacity='.75'/>"
     for (ax, ay, bx2, by2, cx2, cy2) in ((-8, -4, -20, -14, -28, -2), (-9, 2, -24, 0, -32, 10),
