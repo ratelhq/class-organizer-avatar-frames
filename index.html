@@ -95,17 +95,17 @@ body[data-motion="once"] .fx-gotham .gt-sheen{animation:np-gt-sheen 3.6s cubic-b
 body[data-motion="once"] .fx-akatsuki .ak-lobes{animation:np-ak-drift 14s ease-in-out both}
 body[data-motion="once"] .fx-wanted .wt-paper{animation:np-wt-settle 1.8s cubic-bezier(.2,.7,.2,1) both}
 body[data-motion="once"] .fx-wanted .wt-flap{animation:np-wt-flap 2.4s cubic-bezier(.3,.7,.2,1) .35s both}
-body[data-motion="once"] .fx-gear .gr-body{animation:np-gr-seat 2.6s cubic-bezier(.18,.78,.2,1) both}
+body[data-motion="once"] .fx-gear .gr-body{animation:np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) both}
 body[data-motion="hover"] .branded-avatar:hover .fx-gotham .gt-sheen{animation:np-gt-sheen 3.6s cubic-bezier(.35,.05,.25,1) both}
 body[data-motion="hover"] .branded-avatar:hover .fx-akatsuki .ak-lobes{animation:np-ak-drift 14s ease-in-out both}
 body[data-motion="hover"] .branded-avatar:hover .fx-wanted .wt-paper{animation:np-wt-settle 1.8s cubic-bezier(.2,.7,.2,1) both}
 body[data-motion="hover"] .branded-avatar:hover .fx-wanted .wt-flap{animation:np-wt-flap 2.4s cubic-bezier(.3,.7,.2,1) .35s both}
-body[data-motion="hover"] .branded-avatar:hover .fx-gear .gr-body{animation:np-gr-seat 2.6s cubic-bezier(.18,.78,.2,1) both}
+body[data-motion="hover"] .branded-avatar:hover .fx-gear .gr-body{animation:np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) both}
 body[data-motion="loop"] .fx-gotham .gt-sheen{animation:np-gt-sheen 5.4s cubic-bezier(.35,.05,.25,1) infinite}
 body[data-motion="loop"] .fx-akatsuki .ak-lobes{animation:np-ak-drift 14s ease-in-out infinite}
 body[data-motion="loop"] .fx-wanted .wt-paper{animation:np-wt-loop 5s cubic-bezier(.2,.7,.2,1) infinite}
 body[data-motion="loop"] .fx-wanted .wt-flap{animation:np-wt-flap-loop 5s cubic-bezier(.3,.7,.2,1) infinite}
-body[data-motion="loop"] .fx-gear .gr-body{animation:np-gr-loop 5s cubic-bezier(.18,.78,.2,1) infinite}
+body[data-motion="loop"] .fx-gear .gr-body{animation:np-gr-loop 5.4s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes np-gt-sheen{0%{transform:rotate(-30deg);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:rotate(320deg);opacity:0}}
 @keyframes np-ak-drift{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
 @keyframes np-wt-settle{from{transform:rotate(-1.4deg)}to{transform:rotate(0)}}
@@ -113,13 +113,14 @@ body[data-motion="loop"] .fx-gear .gr-body{animation:np-gr-loop 5s cubic-bezier(
 @keyframes np-gr-seat{from{transform:rotate(-8deg)}to{transform:rotate(0)}}
 @keyframes np-wt-loop{0%,18%{transform:rotate(-1.4deg)}48%,100%{transform:rotate(0)}}
 @keyframes np-wt-flap-loop{0%,26%{transform:rotate(-3.2deg)}56%,100%{transform:rotate(0)}}
-@keyframes np-gr-loop{0%{transform:rotate(-8deg)}40%,100%{transform:rotate(0)}}
+@keyframes np-gr-loop{0%{transform:rotate(-8deg)}55%,100%{transform:rotate(0)}}
 .fx-gotham .gt-sheen,.fx-akatsuki .ak-lobes,.fx-wanted .wt-paper,.fx-wanted .wt-flap,.fx-gear .gr-body{
   transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){
   body *{animation:none!important}
 }
 .fx-wanted .wt-flap{transform-box:view-box;transform-origin:100px 100px}
+.fx-gear .gr-body{transform-box:view-box;transform-origin:100px 100px}
 .names{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 
 /* nameplate + motion CSS as it ships */
@@ -227,9 +228,9 @@ body[data-motion="loop"] .fx-gear .gr-body{animation:np-gr-loop 5s cubic-bezier(
 
 /* 04 Gear - motion (rocks into its detent) */
 .fx-gear .gr-body {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: np-gr-seat 2.6s cubic-bezier(.18,.78,.2,1) var(--D, 0s) both;
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) var(--D, 0s) both;
 }
 @keyframes np-gr-seat {
   from { transform: rotate(-8deg); }
@@ -1938,9 +1939,9 @@ export const BRANDING_THEMES: Record&lt;BrandingThemeId, BrandingTheme&gt; = {
 
 /* 04 Gear - motion (rocks into its detent) */
 .fx-gear .gr-body {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: np-gr-seat 2.6s cubic-bezier(.18,.78,.2,1) var(--D, 0s) both;
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) var(--D, 0s) both;
 }
 @keyframes np-gr-seat {
   from { transform: rotate(-8deg); }
