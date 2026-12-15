@@ -75,6 +75,14 @@ def light_masks(made):
                 if px[x, y] > 40 and dx * dx + dy * dy >= R_DISC * R_DISC:
                     mp[x, y] = 255
         m = m.filter(ImageFilter.GaussianBlur(1.2))
+        # the blur must not bleed back inside the disc
+        mp = m.load()
+        for y in range(CANVAS):
+            dy = y - c
+            for x in range(CANVAS):
+                dx = x - c
+                if dx * dx + dy * dy < R_DISC * R_DISC:
+                    mp[x, y] = 0
         m.save(f'assets/{name}/light.png')
         m2 = m.resize((128, 128), Image.LANCZOS)
         m2.save(f'assets/{name}/light-128.png')

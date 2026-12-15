@@ -13,13 +13,13 @@
   --art: none;
   /* default light mask: nothing from an effect layer paints inside the avatar disc.
      circle farthest-side = half the box, so the stops scale with --s.
-     75.6% of that is the disc edge (avatar inset 12%, radius 38% of 512). */
-  --lightmask: radial-gradient(circle farthest-side at 50% 50%, rgba(0,0,0,0) 0 75.6%, rgba(0,0,0,.5) 76.8%, #000 78.5%);
+     87.9% of that is the disc edge (avatar inset 6%, radius 225 of 512). */
+  --lightmask: radial-gradient(circle farthest-side at 50% 50%, rgba(0,0,0,0) 0 87.6%, rgba(0,0,0,.5) 88.6%, #000 90%);
 }
 .af * { box-sizing: border-box; }
 
 .af-av {
-  position: absolute; inset: 12%;
+  position: absolute; inset: 6%;
   border-radius: 50%; overflow: hidden;
   background: #31465c;
   z-index: 0;
