@@ -283,26 +283,26 @@ def machined():
         a0, a1 = i * 45 + 2.6, (i + 1) * 45 - 2.6
         if 56 <= a0 <= 128:
             continue
-        p = band(a0, a1, 220, 251)
-        fr += piece(p, 'alu', shadow=9, occ=.5, hi=.5, lo=.32, sw=8)
+        p = band(a0, a1, 220, 243)
+        fr += piece(p, 'alu', shadow=6, occ=.5, hi=.5, lo=.32, sw=8)
         fr += f"<path d='{band(a0 + 1, a1 - 1, 216, 221)}' fill='#7f878f' opacity='.95'/>"
         fr += f"<path d='{band(a0 + 1, a1 - 1, 216, 217.4)}' fill='#ffffff' opacity='.35'/>"
         for k in range(3):
             fr += f"<path d='{band(a0 + 3, a1 - 3, 231 + 6 * k, 232.1 + 6 * k)}' fill='#ffffff' opacity='.12'/>"
-        fr += seam(a0, a1, 251, w=2.2, op=.5)
-        fr += rivets(a0 + (a1 - a0) * .2, a0 + (a1 - a0) * .8, 241, 2, 3.4, 'aluD')
+        fr += seam(a0, a1, 243, w=2.2, op=.5)
+        fr += rivets(a0 + (a1 - a0) * .2, a0 + (a1 - a0) * .8, 237, 2, 3.4, 'aluD')
     for a in (46, 136, 226, 316):
-        tab = band(a - 8, a + 8, 210, 254)
+        tab = band(a - 8, a + 8, 210, 245)
         fr += shade(tab, op=.4, blur='b6', dy=6)
         fr += piece(tab, 'aluD', shadow=4, occ=.42, hi=.5, lo=.3, sw=5)
-        for rr in (218, 246):
+        for rr in (218, 240):
             x, y = pol(a, rr)
             fr += rivet(x, y, 3.8, 'steel')
     for base in (8, 142, 278):
         pts = [pol(base + k * 7, 238) for k in range(4)]
         fr += glyphs(pts, size=7.4, seed=base)
-    hx, hy = 256, 484
-    fr += (f"<g filter='url(#b16)' opacity='.5'><rect x='{hx-76}' y='{hy-22}' width='152' height='48' "
+    hx, hy = 256, 464
+    fr += (f"<g filter='url(#b6)' opacity='.4'><rect x='{hx-70}' y='{hy-18}' width='140' height='40' "
            f"rx='12' fill='#000'/></g>")
     house = (f"M{hx-78} {hy-24} L{hx+78} {hy-24} Q{hx+88} {hy-24} {hx+88} {hy-12} "
              f"L{hx+88} {hy+10} Q{hx+88} {hy+22} {hx+78} {hy+22} L{hx-78} {hy+22} "
@@ -329,7 +329,7 @@ def terrarium():
     d = palette()
     d += lg("glass2", 60, 40, 460, 480, [(0, "#ffffff", None), (.5, "#eaf5fb", None), (1, "#c3dcea", None)])
     b = head(d)
-    b += f"<path d='{band(18, 162, 214, 254)}' fill='#14181a' opacity='.28' filter='url(#b10)'/>"
+    b += f"<path d='{band(18, 162, 206, 224)}' fill='#14181a' opacity='.26' filter='url(#b3)'/>"
     b += (f"<path d='{band(-128, -52, 238, 250)}' fill='url(#glass2)' opacity='.22' filter='url(#b6)'/>")
     b += "</svg>"
 
@@ -339,17 +339,21 @@ def terrarium():
     fr = head(d2)
     # ---- stone base, thick and broken, hugging the bottom of the disc
     for (a0, a1, half, sd) in ((18, 74, 18, 1.4), (78, 118, 19, 2.9), (122, 158, 16, 4.3), (162, 186, 13, 5.7)):
-        p = ragged(a0, a1, 236, half, seed=sd, steps=46, amp=4.0)
+        p = ragged(a0, a1, 221, half - 6, seed=sd, steps=46, amp=2.6)
         fr += piece(p, 'stone', shadow=6, occ=.5, hi=.42, lo=.36, sw=6)
-        fr += (f"<path d='{ragged(a0 + 1, a1 - 1, 250, 2.4, seed=sd + .5, steps=30, amp=2)}' fill='#ffffff' opacity='.28'/>")
+        fr += (f"<path d='{ragged(a0 + 1, a1 - 1, 235, 1.8, seed=sd + .5, steps=30, amp=1.2)}' fill='#ffffff' opacity='.28'/>")
         for k in range(3):
             aa = a0 + (a1 - a0) * (k + .5) / 3
             x0, y0 = pol(aa, 220)
-            x1, y1 = pol(aa + 2, 254)
+            x1, y1 = pol(aa + 2, 236)
             fr += (f"<path d='M{f(x0)} {f(y0)} L{f(x1)} {f(y1)}' stroke='#221f1a' stroke-width='2.2' "
                    f"opacity='.4'/>")
             fr += (f"<path d='M{f(x0+2)} {f(y0)} L{f(x1+2)} {f(y1)}' stroke='#d8d2c6' stroke-width='1' "
                    f"opacity='.25'/>")
+    # ---- moss carpet over the top edge of the stone
+    for (a0, a1, sd) in ((24, 96, 3.1), (100, 156, 5.3), (158, 190, 7.1)):
+        fr += piece(ragged(a0, a1, 226, 11, seed=sd, steps=40, amp=2.6), 'mossL',
+                    shadow=4, occ=.4, hi=.4, lo=.34, sw=6)
     # ---- moss clumps growing over the stone
     for (a, rr, rad, sd) in ((34, 226, 30, 1), (62, 224, 34, 2), (96, 222, 30, 3), (128, 224, 28, 4), (154, 228, 24, 5)):
         x, y = pol(a, rr)
@@ -365,17 +369,17 @@ def terrarium():
                    f"stroke='{rnd.choice(['#9dc06e','#6f9048','#45602c','#c2d79a'])}' stroke-width='1.7' "
                    f"opacity='.8' stroke-linecap='round' fill='none'/>")
     # ---- plants: two sprigs and one fern, big enough to read at 32
-    for (a, n, sc, sd) in ((56, 6, 1.5, 11), (122, 6, 1.35, 12), (90, 5, 1.2, 13)):
+    for (a, n, sc, sd) in ((56, 6, 1.9, 11), (122, 6, 1.7, 12), (90, 5, 1.5, 13)):
         bx, by = pol(a, 226)
         tipa = a - 96
-        fr += (f"<path d='M{f(bx)} {f(by)} C{f(bx+4)} {f(by-14)} {f(bx+2)} {f(by-26)} {f(bx-2)} {f(by-36)}' "
-               f"fill='none' stroke='#4a6630' stroke-width='3.2' stroke-linecap='round'/>")
+        fr += (f"<path d='M{f(bx)} {f(by)} C{f(bx+5)} {f(by-20)} {f(bx+3)} {f(by-38)} {f(bx-2)} {f(by-52)}' "
+               f"fill='none' stroke='#4a6630' stroke-width='3.6' stroke-linecap='round'/>")
         for k in range(n):
             t = (k + .5) / n
             ang = tipa + (t - .5) * 70
             ln = 30 * sc * (1 - abs(t - .5) * .55)
             x1 = bx - 2 + ln * math.cos(math.radians(ang)) * .9
-            y1 = by - 34 * t + ln * math.sin(math.radians(ang)) * .9
+            y1 = by - 50 * t + ln * math.sin(math.radians(ang)) * .9
             fr += piece(leafd(x1, y1, 22 * sc, 9.5 * sc), 'plant', shadow=3, occ=.3, hi=.42, lo=.28, sw=4)
     # ---- one firefly resting on the moss
     fx, fy = pol(40, 214)
@@ -432,6 +436,12 @@ def samurai():
     for k in range(5):
         t = k / 4
         fr += rivet(310 + 88 * t, 448 - 88 * t + 28 * t * t, 3.6, 'brass')
+    for k in (1, 2):
+        y0 = 344 + 34 * k
+        fr += (f"<path d='M{f(296 + 6*k)} {f(y0)} C{f(330 + 4*k)} {f(y0-14)} {f(378 - 4*k)} {f(y0-10)} "
+               f"{f(410 - 2*k)} {f(y0+18)}' fill='none' stroke='#0d0607' stroke-width='3.4' opacity='.55'/>")
+        fr += (f"<path d='M{f(296 + 6*k)} {f(y0+3)} C{f(330 + 4*k)} {f(y0-11)} {f(378 - 4*k)} {f(y0-7)} "
+               f"{f(410 - 2*k)} {f(y0+21)}' fill='none' stroke='#f2d9a8' stroke-width='1.4' opacity='.3'/>")
     # ---- brim across the brow, resting on the head
     brim = quad_band((166, 194), (256, 148), (346, 194), 28)
     fr += shade(brim, op=.4, blur='b6', dy=6)
@@ -454,11 +464,13 @@ def samurai():
     fr += "<circle cx='256' cy='162' r='5' fill='url(#brass)'/>"
     fr += "<circle cx='254.4' cy='160.4' r='1.8' fill='#fff6dc' opacity='.9'/>"
     # ---- silk cord knotted at the side of the brim
-    kx, ky = 344, 208
+    kx, ky = 342, 206
     fr += (f"<g filter='url(#b3)' opacity='.4'><ellipse cx='{kx+2}' cy='{ky+7}' rx='24' ry='12' fill='#000'/></g>")
     for sgn in (-1, 1):
-        fr += (f"<ellipse cx='{f(kx + sgn*17)}' cy='{f(ky - 6)}' rx='19' ry='11' fill='url(#clothR)' "
-               f"transform='rotate({sgn*22} {f(kx + sgn*17)} {f(ky-6)})' stroke='#8a5a5e' stroke-width='1'/>")
+        fr += (f"<ellipse cx='{f(kx + sgn*15)}' cy='{f(ky - 5)}' rx='15' ry='9' fill='url(#clothR)' "
+               f"transform='rotate({sgn*26} {f(kx + sgn*15)} {f(ky-5)})' stroke='#5e1613' stroke-width='1.2'/>")
+        fr += (f"<ellipse cx='{f(kx + sgn*15)}' cy='{f(ky - 6)}' rx='9' ry='4.4' fill='#3d1210' "
+               f"transform='rotate({sgn*26} {f(kx + sgn*15)} {f(ky-6)})' opacity='.55'/>")
     fr += (f"<ellipse cx='{kx}' cy='{ky}' rx='11' ry='9' fill='url(#clothR)'/>")
     fr += (f"<path d='M{kx-6} {ky-4} C{kx-1} {ky-8} {kx+4} {ky-7} {kx+6} {ky-2}' fill='none' stroke='#fff6f2' "
            f"stroke-width='2' opacity='.85'/>")
@@ -472,7 +484,7 @@ def samurai():
 
 
 # ================================================================ 5. WINTER
-def frost_fan(cx, cy, ang, ln=34.0, n=7, spread=56.0, seed=1.0):
+def frost_fan(cx, cy, ang, ln=34.0, n=6, spread=34.0, seed=1.0):
     """A crystal fan: tapered spikes with barbs, creeping in from the rim."""
     rnd = random.Random(seed)
     out = ''
@@ -486,11 +498,11 @@ def frost_fan(cx, cy, ang, ln=34.0, n=7, spread=56.0, seed=1.0):
                 f"opacity='.55' stroke-linecap='round' fill='none'/>")
         out += (f"<path d='M{f(cx)} {f(cy)} L{f(x1)} {f(y1)}' stroke='#ffffff' stroke-width='{f(w*.8)}' "
                 f"opacity='.9' stroke-linecap='round' fill='none'/>")
-        for b in (.45, .7):
+        for b in (.5, .76):
             bx, by = cx + l * b * math.cos(math.radians(a)), cy + l * b * math.sin(math.radians(a))
             for sgn in (-1, 1):
-                ba = a + sgn * rnd.uniform(32, 48)
-                bl = l * .3
+                ba = a + sgn * rnd.uniform(22, 30)
+                bl = l * .18
                 out += (f"<path d='M{f(bx)} {f(by)} L{f(bx+bl*math.cos(math.radians(ba)))} "
                         f"{f(by+bl*math.sin(math.radians(ba)))}' stroke='#ffffff' stroke-width='{f(w*.6)}' "
                         f"opacity='.8' stroke-linecap='round' fill='none'/>")
@@ -515,21 +527,28 @@ def winter():
     d2 += lg("icefilm", 40, 30, 470, 470, [(0, "#ffffff", None), (.5, "#e6f4fc", None), (1, "#b9d8ea", None)])
     fr = head(d2)
     # ---- frost creeping in from the rim: fans on an ice film
-    for (a0, a1) in ((150, 210), (330, 30)):
-        fr += (f"<path d='{band(a0, a1, 232, 252)}' fill='url(#icefilm)' opacity='.3' filter='url(#b3)'/>")
-    for (a, ln, sd, n, sp) in ((196, 48, 11, 6, 62), (168, 40, 12, 5, 56),
-                               (22, 42, 15, 5, 58), (346, 46, 14, 6, 60), (316, 34, 16, 4, 50)):
-        x, y = pol(a, 247)
+    for (a0, a1) in ((152, 208), (330, 30)):
+        fr += (f"<path d='{band(a0, a1, 224, 246)}' fill='url(#icefilm)' opacity='.34' filter='url(#b3)'/>")
+        teeth = ''
+        n = 14
+        for k in range(n + 1):
+            a = a0 + (a1 - a0) * k / n
+            r = 220 if k % 2 == 0 else 234
+            x, y = pol(a, 245 if k == 0 else r)
+            teeth += ('M' if k == 0 else ' L') + f'{f(x)} {f(y)}'
+        fr += (f"<path d='{teeth}' fill='none' stroke='#ffffff' stroke-width='2.6' opacity='.55'/>")
+    for (a, ln, sd, n, sp) in ((198, 46, 11, 6, 30), (180, 30, 12, 5, 22),
+                               (14, 34, 15, 5, 22), (346, 30, 14, 6, 22), (312, 30, 16, 4, 20)):
+        x, y = pol(a, 230)
         fr += frost_fan(x, y, a + 180, ln, n, sp, sd)
     # ---- snow bank sitting on the ledge
-    for (a, rr, rad, sd) in ((40, 232, 34, 21), (66, 226, 38, 22), (96, 226, 36, 23),
-                             (126, 230, 32, 24), (150, 236, 26, 25), (22, 240, 24, 26)):
+    fr += (f"<g filter='url(#b10)' opacity='.28'><path d='{band(30, 152, 198, 232)}' fill='#6f8fa3'/></g>")
+    for (a, rr, rad, sd) in ((42, 222, 36, 21), (70, 216, 40, 22), (100, 216, 38, 23),
+                             (130, 220, 34, 24), (152, 226, 26, 25), (22, 230, 26, 26)):
         x, y = pol(a, rr)
-        fr += (f"<g filter='url(#b6)' opacity='.22'><ellipse cx='{f(x+1)}' cy='{f(y+6)}' rx='{f(rad*.8)}' "
-               f"ry='{f(rad*.5)}' fill='#6f8fa3'/></g>")
-        fr += piece(blob(x, y, rad, n=22, wob=.2, seed=sd), 'snow', shadow=3, occ=.4, hi=.55, lo=.26, sw=7)
-        fr += (f"<path d='M{f(x-rad*.55)} {f(y-rad*.35)} Q{f(x)} {f(y-rad*.85)} {f(x+rad*.5)} "
-               f"{f(y-rad*.3)}' fill='none' stroke='#ffffff' stroke-width='3' opacity='.7'/>")
+        fr += piece(blob(x, y, rad, n=22, wob=.16, seed=sd), 'snow', shadow=0, occ=.34, hi=.55, lo=.26, sw=7)
+        fr += (f"<path d='M{f(x-rad*.55)} {f(y-rad*.4)} Q{f(x)} {f(y-rad*.9)} {f(x+rad*.5)} "
+               f"{f(y-rad*.35)}' fill='none' stroke='#ffffff' stroke-width='3.4' opacity='.65'/>")
     # ---- the scarf across the shoulders, one end lifting
     sc = ("M108 410 C144 378 196 364 256 364 C316 364 368 378 404 410 "
           "L404 448 C366 414 314 400 256 400 C198 400 146 414 108 448 Z")
@@ -549,15 +568,15 @@ def winter():
            f"stroke='#f3e6d2' stroke-width='7' opacity='.5'/>")
     # a fold where it crosses, and the lifting end at the left
     fr += fold(232, 366, 246, 392, 240, 420, w=4, op=.45)
-    end = "M116 412 C88 398 72 370 78 340 C94 352 110 360 130 368 L134 400 Z"
+    end = "M118 414 C110 386 106 356 112 330 C124 338 134 350 138 366 L136 404 Z"
     fr += shade(end, op=.35, blur='b3', dy=4)
     fr += piece(end, 'woolD', shadow=3, occ=.4, hi=.55, lo=.3, sw=6)
     for i in range(5):
         t = (i + .5) / 5
         fr += (f"<path d='M{f(82 + 40*t)} {f(332 + 72*t)} L{f(90 + 40*t)} {f(346 + 72*t)}' "
                f"stroke='#7d1d1a' stroke-width='2.2' opacity='.5'/>")
-    fr += (f"<path d='M78 328 L64 314 M78 328 L70 308 M78 328 L88 306' stroke='#d05a4c' stroke-width='2.6' "
-           f"opacity='.9' stroke-linecap='round'/>")
+    fr += (f"<path d='M108 330 L104 312 M114 330 L114 310 M120 330 L124 312' stroke='#d05a4c' "
+           f"stroke-width='2.6' opacity='.9' stroke-linecap='round'/>")
     fr += "</svg>"
     return dict(back=b, front=fr)
 
@@ -567,11 +586,11 @@ def _acanthus():
     """One carved gilt acanthus cluster in local coords: leaves fan inward
     (-y), a scroll curls at the outer end (+y)."""
     s = ''
-    s += piece("M0 6 C-14 -2 -26 -20 -18 -40 C-6 -30 3 -14 4 2 Z", 'gold', shadow=6, occ=.42, hi=.65, lo=.32, sw=6)
-    s += piece("M-6 2 C-24 0 -40 -10 -42 -28 C-28 -27 -13 -15 -4 0 Z", 'gold', shadow=6, occ=.42, hi=.6, lo=.32, sw=6)
-    s += piece("M6 2 C24 0 40 -10 42 -28 C28 -27 13 -15 4 0 Z", 'gold', shadow=6, occ=.42, hi=.6, lo=.32, sw=6)
+    s += piece("M0 6 C-14 -2 -26 -20 -18 -40 C-6 -30 3 -14 4 2 Z", 'brass', shadow=6, occ=.42, hi=.7, lo=.38, sw=6)
+    s += piece("M-6 2 C-24 0 -40 -10 -42 -28 C-28 -27 -13 -15 -4 0 Z", 'brass', shadow=6, occ=.42, hi=.62, lo=.38, sw=6)
+    s += piece("M6 2 C24 0 40 -10 42 -28 C28 -27 13 -15 4 0 Z", 'brass', shadow=6, occ=.42, hi=.62, lo=.38, sw=6)
     s += piece("M-2 10 C-16 14 -22 30 -13 38 C-4 46 10 41 12 31 C13 25 8 21 5 25 C2 28 4 32 8 31",
-               'gold', shadow=6, occ=.42, hi=.65, lo=.34, sw=5)
+               'brass', shadow=6, occ=.42, hi=.7, lo=.4, sw=5)
     s += "<path d='M0 6 C-5 -12 -10 -26 -15 -36' stroke='#7d5c17' stroke-width='2' opacity='.6' fill='none'/>"
     s += "<path d='M-6 2 C-16 -8 -27 -16 -36 -24' stroke='#7d5c17' stroke-width='1.8' opacity='.55' fill='none'/>"
     s += "<path d='M6 2 C16 -8 27 -16 36 -24' stroke='#7d5c17' stroke-width='1.8' opacity='.55' fill='none'/>"
@@ -586,7 +605,7 @@ def baroque():
     d += lg("velD", 40, 30, 470, 470, [(0, "#a83b50", None), (.28, "#7d2638", None),
                                        (.64, "#511626", None), (1, "#280a12", None)])
     b = head(d)
-    b += f"<path d='{band(10, 170, 218, 254)}' fill='url(#velD)' opacity='.5' filter='url(#b10)'/>"
+    b += f"<path d='{band(10, 170, 208, 226)}' fill='url(#velD)' opacity='.45' filter='url(#b3)'/>"
     b += "</svg>"
 
     d2 = palette()
@@ -595,21 +614,21 @@ def baroque():
     fr = head(d2)
     # ---- four gilded corner pieces, anchored on the rim
     for a in (44, 136, 224, 316):
-        x, y = pol(a, 228)
-        fr += (f"<g transform='translate({f(x)},{f(y)}) rotate({f(a-90)}) scale(1.5)'>{_acanthus()}</g>")
+        x, y = pol(a, 216)
+        fr += (f"<g transform='translate({f(x)},{f(y)}) rotate({f(a-90)}) scale(1.12)'>{_acanthus()}</g>")
     # ---- velvet mantle across the shoulders
-    drape = ("M78 402 Q256 434 434 402 C434 468 402 502 348 502 L164 502 "
-             "C110 502 78 468 78 402 Z")
-    fr += shade(drape, op=.45, blur='b10', dy=8)
+    drape = ("M78 398 Q256 428 434 398 C434 452 402 478 348 478 L164 478 "
+             "C110 478 78 452 78 398 Z")
+    fr += shade(drape, op=.42, blur='b6', dy=6)
     fr += piece(drape, 'velD', shadow=5, occ=.5, hi=.5, lo=.36, sw=10)
     # nap: fine vertical strokes, and four folds
     for i in range(40):
         x = 96 + i * 8
-        fr += (f"<path d='M{x} 420 L{x} 496' stroke='#c9586c' stroke-width='1.4' opacity='.12'/>")
+        fr += (f"<path d='M{x} 418 L{x} 474' stroke='#c9586c' stroke-width='1.4' opacity='.12'/>")
     for (x0, x1) in ((150, 138), (214, 206), (298, 306), (362, 374)):
-        fr += (f"<path d='M{x0} 412 C{x0-8} 448 {x1-6} 480 {x1} 500' fill='none' stroke='#280a12' "
+        fr += (f"<path d='M{x0} 412 C{x0-8} 442 {x1-6} 472 {x1} 490' fill='none' stroke='#280a12' "
                f"stroke-width='10' opacity='.42' filter='url(#b3)'/>")
-        fr += (f"<path d='M{x0+11} 414 C{x0+3} 448 {x1+5} 480 {x1+11} 500' fill='none' stroke='#d97b8a' "
+        fr += (f"<path d='M{x0+11} 414 C{x0+3} 442 {x1+5} 472 {x1+11} 490' fill='none' stroke='#d97b8a' "
                f"stroke-width='2.6' opacity='.35'/>")
     # warm rim light riding the top fold, then the gold braid
     fr += (f"<path d='M92 404 Q256 432 420 404' fill='none' stroke='#ffd9a8' stroke-width='4' "
