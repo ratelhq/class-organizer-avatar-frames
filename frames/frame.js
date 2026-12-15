@@ -65,7 +65,7 @@
   }
 
   class AvatarFrame extends HTMLElement {
-    static get observedAttributes() { return ['theme', 'anim', 'size']; }
+    static get observedAttributes() { return ['theme', 'anim', 'size', 'avatar']; }
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.querySelector('.af')) this.render(); }
     get theme() { return this.getAttribute('theme') || ORDER()[0] || 'gotham'; }
@@ -86,6 +86,8 @@
       const abs = (u) => new URL(u, document.baseURI).href;
       const size = this.getAttribute('size') || '320';
       const backSrc = backFor(theme, size);
+      const avSrc = this.getAttribute('avatar');
+      const avatarHTML = avSrc ? `<img src="${new URL(avSrc, document.baseURI).href}" alt="">` : AVATAR;
       const seq = T0.seq ? `<img class="af-l af-seq" src="${abs(T0.seq)}" alt="">` : '';
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
@@ -94,7 +96,7 @@
       const cont = (THEMES()[theme] || {}).mask ? `;--lightmask:url('${abs(THEMES()[theme].mask)}')` : '';
       this.innerHTML =
         `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')${cont}">` +
-          `<div class="af-av">${AVATAR}</div>` +
+          `<div class="af-av">${avatarHTML}</div>` +
           (backSrc ? `<img class="af-l af-back" src="${abs(backSrc)}" alt="">` : '') +
           seq +
           midImg +

@@ -63,7 +63,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(18px
 </header>
 <main>
   <div class="stage">
-    <div class="frame-box"><avatar-frame id="stage" theme="gotham" anim="sheen" size="auto"></avatar-frame></div>
+    <div class="frame-box"><avatar-frame id="stage" theme="gotham" anim="sheen" size="auto" avatar="assets/demo/portrait.png"></avatar-frame></div>
     <div class="names">
       <div class="name">Youssef Benali</div>
       <div class="role">Class admin</div>
@@ -115,7 +115,9 @@ function sync() {
     motions.appendChild(b);
   });
 
-  ladder.querySelectorAll('avatar-frame').forEach(f => { f.setAttribute('theme', th); f.setAttribute('anim', an); });
+  const av = th === 'gotham' ? 'assets/demo/portrait.png' : '';
+  stage.setAttribute('avatar', av);
+  ladder.querySelectorAll('avatar-frame').forEach(f => { f.setAttribute('theme', th); f.setAttribute('anim', an); f.setAttribute('avatar', av); });
 
   grid.innerHTML = '';
   allowed.forEach(k => {
@@ -124,7 +126,7 @@ function sync() {
     box.style.width = 'clamp(56px, 15vw, 96px)';
     box.style.height = 'clamp(56px, 15vw, 96px)';
     const el = document.createElement('avatar-frame');
-    el.setAttribute('theme', th); el.setAttribute('anim', k); el.setAttribute('size', 'auto');
+    el.setAttribute('theme', th); el.setAttribute('anim', k); el.setAttribute('size', 'auto'); el.setAttribute('avatar', av);
     box.appendChild(el);
     const cap = document.createElement('figcaption');
     cap.textContent = AF_ANIMS[k].label;
