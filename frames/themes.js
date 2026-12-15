@@ -39,5 +39,29 @@ window.AF_THEMES = {
   spider: {
     label: 'Spider', dir: 'assets/spider/', anim: 'descend', light: 'assets/spider/light.png',
     motions: ['descend', 'glint', 'sheen', 'dust']
+  },
+  fantasy: {
+    label: 'Fantasy', dir: 'assets/fantasy/', anim: 'runes', light: 'assets/fantasy/light.png',
+    motions: ['runes', 'sheen', 'glint', 'dust']
+  },
+  tech: {
+    label: 'Machined', dir: 'assets/tech/', anim: 'turn', light: 'assets/tech/light.png',
+    motions: ['turn', 'sheen', 'glint', 'iris']
+  },
+  terrarium: {
+    label: 'Terrarium', dir: 'assets/terrarium/', anim: 'dust', light: 'assets/terrarium/light.png',
+    motions: ['dust', 'sheen', 'flicker', 'drift']
+  },
+  samurai: {
+    label: 'Samurai', dir: 'assets/samurai/', anim: 'sheen', light: 'assets/samurai/light.png',
+    motions: ['sheen', 'glint', 'runes', 'drift']
+  },
+  winter: {
+    label: 'Winter', dir: 'assets/winter/', anim: 'dust', light: 'assets/winter/light.png',
+    motions: ['dust', 'drift', 'sheen', 'flicker']
+  },
+  baroque: {
+    label: 'Baroque', dir: 'assets/baroque/', anim: 'sheen', light: 'assets/baroque/light.png',
+    motions: ['sheen', 'glint', 'runes', 'dust']
   }
 };
