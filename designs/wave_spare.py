@@ -36,24 +36,26 @@ def tech():
     b += "</svg>"
     d = palette()
     f2 = head(d)
-    # segmented ring machined to the disc edge
-    for i in range(9):
-        a0 = 150 + i * 24
-        a1 = a0 + 19
-        seg = ink_arc(a0, a1, 234, 34, 34, wob=0, steps=12)
-        f2 += piece(seg, 'steel', shadow=5, occ=.35, hi=.55, sw=7)
-        f2 += (f"<path d='{ink_arc(a0+1.5, a1-1.5, 250, 2, 2, wob=0, steps=10)}' fill='none' "
-               f"stroke='#ffffff' stroke-width='2' opacity='.75'/>")
-        f2 += (f"<path d='{ink_arc(a0+2, a1-2, 218, 2, 2, wob=0, steps=10)}' fill='none' "
-               f"stroke='#3d4349' stroke-width='2.4' opacity='.7'/>")
+    # a machined collar seated on the rim: one continuous rail, then plates
+    f2 += (f"<path d='{band(-90, 270, 214, 222)}' fill='#6e757c'/>")
+    f2 += (f"<path d='{band(-90, 270, 219, 222)}' fill='#9aa1a7' opacity='.55'/>")
+    for i in range(12):
+        a0 = -90 + i * 30
+        a1 = a0 + 27
+        seg = band(a0, a1, 224, 250)
+        f2 += piece(seg, 'steel', shadow=4, occ=.4, hi=.5, sw=6)
+        f2 += (f"<path d='{ink_arc(a0+1.2, a1-1.2, 246, 2, 2, wob=0, steps=12)}' fill='none' "
+               f"stroke='#e9eef2' stroke-width='1.8' opacity='.65'/>")
+        f2 += (f"<path d='M{f(pol(a0, 226)[0])} {f(pol(a0, 226)[1])} L{f(pol(a0, 248)[0])} {f(pol(a0, 248)[1])}' "
+               f"stroke='#3a4046' stroke-width='2.2' opacity='.8'/>")
     # engraved glyphs on four segments
-    for a in (162, 234, 306, 18):
-        x, y = pol(a, 240)
+    for a in (-62, 10, 82, 154):
+        x, y = pol(a, 238)
         f2 += (f"<g transform='rotate({a+90} {f(x)} {f(y)})'>"
                f"<path d='M{f(x-6)} {f(y-7)} L{f(x+6)} {f(y-7)} M{f(x)} {f(y-7)} L{f(x)} {f(y+8)} "
                f"M{f(x-5)} {f(y+2)} L{f(x+5)} {f(y+2)}' stroke='#2b3138' stroke-width='2' fill='none' opacity='.85'/></g>")
     # one amber indicator
-    x, y = pol(114, 240)
+    x, y = pol(-118, 238)
     f2 += f"<circle cx='{f(x)}' cy='{f(y)}' r='6' fill='url(#amber)'/>"
     f2 += f"<circle cx='{f(x)}' cy='{f(y)}' r='10' fill='#ffb04a' opacity='.25' filter='url(#b3)'/>"
     f2 += "</svg>"
