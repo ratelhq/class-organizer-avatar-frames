@@ -54,10 +54,11 @@
 .af-p > b { position: absolute; inset: 0; display: block; }
 
 /* a part that carries the artwork's own alpha as a mask: the moving light
-   only ever lands on the frame, never on empty space */
+   only ever lands on the frame, never on empty space. Both layers are unioned,
+   so a design with its frame in back.png gets lit just like one that is not. */
 .af-p.m {
-  -webkit-mask-image: var(--art);
-  mask-image: var(--art);
+  -webkit-mask-image: var(--artf);
+  mask-image: var(--artf);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -74,20 +75,20 @@
 .p-sweep > i {
   position: absolute; inset: -25%;
   background: linear-gradient(102deg,
-      rgba(255,255,255,0) 34%,
-      rgba(255,255,255,.30) 44%,
-      rgba(255,255,255,.55) 48%,
-      rgba(255,255,255,.95) 52%,
-      rgba(255,255,255,.55) 56%,
-      rgba(255,255,255,.28) 61%,
-      rgba(255,255,255,0) 72%);
+      rgba(255,255,255,0) 41%,
+      rgba(255,255,255,.08) 47%,
+      rgba(255,255,255,.20) 50%,
+      rgba(255,255,255,.42) 52%,
+      rgba(255,255,255,.20) 54%,
+      rgba(255,255,255,.08) 57%,
+      rgba(255,255,255,0) 63%);
   animation-name: afSweep;
 }
 
 /* ---- part: soft glow ---- */
 .p-glow > i {
   position: absolute; width: 46%; height: 40%;
-  background: radial-gradient(closest-side, rgba(255,244,214,.85), rgba(255,214,140,.34) 55%, rgba(255,214,140,0) 100%);
+  background: radial-gradient(closest-side, rgba(255,246,222,.5), rgba(255,214,140,.2) 55%, rgba(255,214,140,0) 100%);
   animation-name: afGlow;
 }
 .p-glow.tl > i { left: 8%;  top: 6%;  }

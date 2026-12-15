@@ -17,15 +17,15 @@
    ========================================================================== */
 window.AF_THEMES = {
   gotham: {
-    label: 'Gotham', dir: 'assets/gotham/', anim: 'sheen', light: null,
+    label: 'Gotham', dir: 'assets/gotham/', anim: 'sheen', light: 'assets/gotham/light.png',
     motions: ['sheen', 'glint', 'runes', 'dust', 'drift', 'flicker', 'descend']
   },
   akatsuki: {
-    label: 'Akatsuki', dir: 'assets/akatsuki/', anim: 'drift', light: null,
+    label: 'Akatsuki', dir: 'assets/akatsuki/', anim: 'drift', light: 'assets/akatsuki/light.png',
     motions: ['drift', 'sheen', 'glint', 'runes', 'dust', 'flicker', 'descend']
   },
   girly: {
-    label: 'Girly', dir: 'assets/girly/', anim: 'glint', light: null,
+    label: 'Girly', dir: 'assets/girly/', anim: 'glint', light: 'assets/girly/light.png',
     motions: ['glint', 'sheen', 'runes', 'dust', 'drift', 'flicker']
   }
 };

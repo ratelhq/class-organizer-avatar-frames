@@ -69,12 +69,11 @@
       const A = anim === 'none' ? { parts: '', front: '' } : ANIMS[anim];
       const p = paths(theme);
       const abs = (u) => new URL(u, document.baseURI).href;
-      const light = T0.light ? `;--lightmask:url('${abs(T0.light)}')` : '';
       const size = this.getAttribute('size') || '320';
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
       this.innerHTML =
-        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--art:url('${abs(p.front)}')${light}">` +
+        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')">` +
           `<div class="af-av">${AVATAR}</div>` +
           (p.back ? `<img class="af-l af-back" src="${p.back}" alt="">` : '') +
           `<img class="af-l af-front ${A.front || ''}" src="${p.front}" alt="">` +
