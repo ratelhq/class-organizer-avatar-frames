@@ -1,0 +1,4 @@
+assets/*/*.svg
+__pycache__/
+designs/__pycache__/
+src/__pycache__/

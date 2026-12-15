@@ -31,7 +31,7 @@ window.AF_THEMES = {
   lofi: {
     label: 'Lofi', dir: 'assets/lofi/', anim: 'sheen',
     light: 'assets/lofi/light.png', mask: 'assets/lofi/light.png',
-    mid: 'assets/lofi/scarf.png', midAnim: 'l-sway',
+    mid: 'assets/lofi/mid.png', midAnim: 'l-sway',
     motions: ['sway', 'sheen', 'glint']
   }
 };
