@@ -8,11 +8,13 @@ is separate from the art, so new art needs no code.
 
 ```
 index.html            the demo page (design switcher, motion switcher, size ladder)
-frames/frame.css      the component styles and the ten motion specs
+frames/frame.css      the component styles and the motion specs
 frames/frame.js       <avatar-frame> custom element
 frames/themes.js      the theme manifest
-assets/<theme>/back.png    art that sits behind the avatar
 assets/<theme>/front.png   art that sits in front of the avatar
+assets/<theme>/back.png    art that sits behind the avatar (optional)
+assets/<theme>/mid.png     art that moves on its own, e.g. a scarf (optional)
+assets/<theme>/light.png   white where light may fall (optional, see below)
 ```
 
 ## Drop in new art
@@ -29,6 +31,29 @@ assets/<theme>/front.png   art that sits in front of the avatar
 
 Nothing else changes. Overwriting `assets/gotham/front.png` with a new 512px
 export replaces Gotham everywhere on the page, with the same motion.
+
+Two optional files in the same folder:
+
+* `mid.png`: a layer that carries its own slow motion, for a part of the design
+  that should move by itself, such as a scarf swaying. It renders between back
+  and front and is animated by `midAnim`.
+* `light.png`: white where light is allowed to fall, transparent everywhere
+  else, same 512 size. Effects are masked by it, so a sheen or a glint can only
+  ever appear on the parts you painted white. Ship one whenever the design's
+  frame reaches inside the avatar circle, which the default mask forbids.
+
+## Light containment
+
+Effects may never paint on the avatar. Two masks enforce that:
+
+* the effect container is masked to the annulus outside the avatar disc by
+  default, so nothing lands inside the circle at any size;
+* every light part is masked again by `light.png`, so light lands on material
+  and nowhere else.
+
+A theme can replace the default annulus with its own mask by setting `mask:` in
+the manifest, which is what a design whose frame crosses inside the circle needs
+(for example headphones sitting on the crown).
 
 Optional: add one line to `frames/themes.js` to give it a label and a default
 motion for the demo page's switcher:
@@ -61,6 +86,9 @@ Attributes:
 | `anim` | any name below, or `none` | the motion attached to the art |
 | `size` | `512`, `128`, `32`, or `auto` | pixels; `auto` fills the parent box |
 
+The manifest entry may also carry `motions:` (the motions that design is offered,
+see `themes.js`), `light:`, `mask:`, `mid:` and `midAnim:`.
+
 The component re-renders when an attribute changes, which restarts the motion.
 That is the replay: change `theme` or `anim` and the animation begins again.
 
@@ -82,6 +110,7 @@ loop between 3.2 and 7.2 seconds.
 | `speedlines` | streaks crossing the art, the art breathing, a glow | 4.2 / 3.6 / 5.8 |
 | `iris` | a ring opening and closing, an orbiting dot, a sheen | 5.0 / 4.2 / 3.4 |
 | `runes` | a light wedge sweeping the frame, a ring pulse, a glow | 6.0 / 4.4 / 5.2 |
+| `sway` | the theme's own `mid` layer only, for a design that moves without light | midAnim clock |
 
 The moving light is masked with the artwork's own alpha, so a sheen or a glint
 only ever lands on the frame and never floats in empty space. That is what lets
