@@ -81,7 +81,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(18px
     <figure><button class="pill sm" id="big" aria-pressed="false">512</button><figcaption>stage</figcaption></figure>
   </div>
 
-  <div class="sect">The ten motions</div>
+  <div class="sect" id="sect">The motions for this design</div>
   <div class="grid" id="grid"></div>
 </main>
 <script src="frames/themes.js"></script>
@@ -95,24 +95,30 @@ const ladder = document.getElementById('ladder');
 
 Object.entries(AF_THEMES).forEach(([k, t]) => {
   const b = document.createElement('button');
-  b.className = 'pill' + (k === stage.getAttribute('theme') ? ' on' : '');
-  b.dataset.theme = k; b.textContent = t.label;
+  b.className = 'pill'; b.dataset.theme = k; b.textContent = t.label;
   designs.appendChild(b);
-});
-Object.entries(AF_ANIMS).forEach(([k, a]) => {
-  const b = document.createElement('button');
-  b.className = 'pill sm' + (k === stage.getAttribute('anim') ? ' on' : '');
-  b.dataset.anim = k; b.textContent = a.label;
-  motions.appendChild(b);
 });
 
 function sync() {
-  const th = stage.getAttribute('theme'), an = stage.getAttribute('anim');
+  const th = stage.getAttribute('theme');
+  const allowed = AF_MOTIONS_FOR(th);
+  let an = stage.getAttribute('anim');
+  if (allowed.indexOf(an) < 0) { an = AF_THEMES[th].anim || allowed[0]; stage.setAttribute('anim', an); }
+
   document.querySelectorAll('#designs .pill').forEach(b => b.classList.toggle('on', b.dataset.theme === th));
-  document.querySelectorAll('#motions .pill').forEach(b => b.classList.toggle('on', b.dataset.anim === an));
+
+  motions.innerHTML = '';
+  allowed.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'pill sm' + (k === an ? ' on' : '');
+    b.dataset.anim = k; b.textContent = AF_ANIMS[k].label;
+    motions.appendChild(b);
+  });
+
   ladder.querySelectorAll('avatar-frame').forEach(f => { f.setAttribute('theme', th); f.setAttribute('anim', an); });
+
   grid.innerHTML = '';
-  Object.entries(AF_ANIMS).forEach(([k, a]) => {
+  allowed.forEach(k => {
     const fig = document.createElement('figure');
     const box = document.createElement('div');
     box.style.width = 'clamp(56px, 15vw, 96px)';
@@ -121,7 +127,7 @@ function sync() {
     el.setAttribute('theme', th); el.setAttribute('anim', k); el.setAttribute('size', 'auto');
     box.appendChild(el);
     const cap = document.createElement('figcaption');
-    cap.textContent = a.label;
+    cap.textContent = AF_ANIMS[k].label;
     fig.appendChild(box); fig.appendChild(cap);
     grid.appendChild(fig);
   });
@@ -130,7 +136,7 @@ function sync() {
 designs.addEventListener('click', e => {
   const b = e.target.closest('.pill'); if (!b) return;
   stage.setAttribute('theme', b.dataset.theme);
-  stage.setAttribute('anim', AF_THEMES[b.dataset.theme].anim || 'sheen');
+  stage.setAttribute('anim', AF_THEMES[b.dataset.theme].anim || AF_MOTIONS_FOR(b.dataset.theme)[0]);
   sync();
 });
 motions.addEventListener('click', e => {

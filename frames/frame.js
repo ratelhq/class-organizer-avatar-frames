@@ -19,7 +19,7 @@
     ring:   '<div class="af-p m p-ring"><i></i></div>',
     line:   '<div class="af-p p-line"><i></i></div>',
     drop:   '<div class="af-p p-drop"><i></i></div>',
-    glow:   (pos) => `<div class="af-p p-glow ${pos || 'tl'}"><i></i></div>`,
+    glow:   (pos) => `<div class="af-p m p-glow ${pos || 'tl'}"><i></i></div>`,
     spin:   (wedge) => `<div class="af-p m p-spin${wedge ? ' w' : ''}"><b><i></i></b></div>`,
     dots:   () => `<div class="af-p p-dots">${DOTS}</div>`,
     streak: () => `<div class="af-p m p-streak">${STREAKS}</div>`
@@ -54,18 +54,27 @@
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.querySelector('.af')) this.render(); }
     get theme() { return this.getAttribute('theme') || ORDER()[0] || 'gotham'; }
-    get anim() { return this.getAttribute('anim') || (THEMES()[this.theme] || {}).anim || 'sheen'; }
+    get anim() {
+      const t = THEMES()[this.theme] || {};
+      return this.getAttribute('anim') || t.anim || (t.motions || ['sheen'])[0];
+    }
     render() {
       const theme = this.theme;
-      const anim = this.anim === 'none' ? 'none' : (ANIMS[this.anim] ? this.anim : 'sheen');
+      const T0 = THEMES()[theme] || {};
+      const allowed = T0.motions || Object.keys(ANIMS);
+      let anim = this.anim === 'none' ? 'none' : this.anim;
+      if (anim !== 'none' && (!ANIMS[anim] || allowed.indexOf(anim) < 0)) {
+        anim = allowed.indexOf(T0.anim) >= 0 ? T0.anim : allowed[0];
+      }
       const A = anim === 'none' ? { parts: '', front: '' } : ANIMS[anim];
       const p = paths(theme);
       const abs = (u) => new URL(u, document.baseURI).href;
+      const light = T0.light ? `;--lightmask:url('${abs(T0.light)}')` : '';
       const size = this.getAttribute('size') || '320';
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
       this.innerHTML =
-        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--art:url('${abs(p.front)}')">` +
+        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--art:url('${abs(p.front)}')${light}">` +
           `<div class="af-av">${AVATAR}</div>` +
           (p.back ? `<img class="af-l af-back" src="${p.back}" alt="">` : '') +
           `<img class="af-l af-front ${A.front || ''}" src="${p.front}" alt="">` +
@@ -78,6 +87,7 @@
 
   window.AF_ANIMS = ANIMS;
   window.AF_ORDER = ORDER;
+  window.AF_MOTIONS_FOR = (theme) => (THEMES()[theme] || {}).motions || Object.keys(ANIMS);
   /* warm the cache so a switch never flashes */
   window.addEventListener('load', () => {
     ORDER().forEach(k => { const p = paths(k); if (p.back) new Image().src = p.back; new Image().src = p.front; });

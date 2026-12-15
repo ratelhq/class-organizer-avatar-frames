@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Organizer avatar frames</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="frames/frame.css">
+<style>
+:root{
+  --bg:#f2f0ec; --fg:#171a1d; --muted:#6d7378; --line:#d9d5cd;
+  --btn:#ffffff; --btnon:#171a1d; --btntext:#ffffff; --name:#1b2126;
+}
+body.dark{
+  --bg:#121212; --fg:#eef1f3; --muted:#8d9297; --line:#2a2c2f;
+  --btn:#1c1e21; --btnon:#eef1f3; --btntext:#121212; --name:#e6ebef;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+  display:flex; flex-direction:column;
+  transition:background .25s ease,color .25s ease;
+}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,40px) 0}
+.mark{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mode{border:1px solid var(--line);background:var(--btn);color:var(--fg);font:inherit;font-size:13px;
+  padding:7px 14px;border-radius:999px;cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px);
+  padding:26px 18px 56px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:20px}
+.frame-box{width:clamp(230px,64vw,340px);height:clamp(230px,64vw,340px)}
+.frame-box.big{width:512px;height:512px;max-width:100%}
+.names{text-align:center}
+.names .name{font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--name);font-weight:600}
+.names .role{margin-top:5px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px}
+.pill{border:1px solid var(--line);background:var(--btn);color:var(--fg);font:inherit;font-size:14px;
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pill.on{background:var(--btnon);color:var(--btntext);border-color:var(--btnon)}
+.pill.sm{font-size:12.5px;padding:7px 13px;letter-spacing:.02em}
+.ladder{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(14px,4vw,34px);color:var(--muted);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase}
+.ladder figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.6vw,26px);
+  max-width:760px;width:100%;justify-items:center}
+.grid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.grid figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.sect{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2px 0 -4px}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .names .name{font-size:16px}
+  .pill{font-size:13px;padding:8px 13px}
+}
+</style>
+</head>
+<body class="light">
+<header>
+  <span class="mark">Class Organizer</span>
+  <button class="mode" id="mode" aria-pressed="false">Dark</button>
+</header>
+<main>
+  <div class="stage">
+    <div class="frame-box"><avatar-frame id="stage" theme="gotham" anim="sheen" size="auto"></avatar-frame></div>
+    <div class="names">
+      <div class="name">Youssef Benali</div>
+      <div class="role">Class admin</div>
+    </div>
+  </div>
+
+  <div class="row" id="designs"></div>
+  <div class="row" id="motions"></div>
+
+  <div class="ladder" id="ladder">
+    <figure><div style="width:20px;height:20px"><avatar-frame size="20" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>20</figcaption></figure>
+    <figure><div style="width:32px;height:32px"><avatar-frame size="32" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>32</figcaption></figure>
+    <figure><div style="width:64px;height:64px"><avatar-frame size="64" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>64</figcaption></figure>
+    <figure><div style="width:128px;height:128px"><avatar-frame size="128" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>128</figcaption></figure>
+    <figure><button class="pill sm" id="big" aria-pressed="false">512</button><figcaption>stage</figcaption></figure>
+  </div>
+
+  <div class="sect" id="sect">The motions for this design</div>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="frames/themes.js"></script>
+<script src="frames/frame.js"></script>
+<script>
+const stage = document.getElementById('stage');
+const designs = document.getElementById('designs');
+const motions = document.getElementById('motions');
+const grid = document.getElementById('grid');
+const ladder = document.getElementById('ladder');
+
+Object.entries(AF_THEMES).forEach(([k, t]) => {
+  const b = document.createElement('button');
+  b.className = 'pill'; b.dataset.theme = k; b.textContent = t.label;
+  designs.appendChild(b);
+});
+
+function sync() {
+  const th = stage.getAttribute('theme');
+  const allowed = AF_MOTIONS_FOR(th);
+  let an = stage.getAttribute('anim');
+  if (allowed.indexOf(an) < 0) { an = AF_THEMES[th].anim || allowed[0]; stage.setAttribute('anim', an); }
+
+  document.querySelectorAll('#designs .pill').forEach(b => b.classList.toggle('on', b.dataset.theme === th));
+
+  motions.innerHTML = '';
+  allowed.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'pill sm' + (k === an ? ' on' : '');
+    b.dataset.anim = k; b.textContent = AF_ANIMS[k].label;
+    motions.appendChild(b);
+  });
+
+  ladder.querySelectorAll('avatar-frame').forEach(f => { f.setAttribute('theme', th); f.setAttribute('anim', an); });
+
+  grid.innerHTML = '';
+  allowed.forEach(k => {
+    const fig = document.createElement('figure');
+    const box = document.createElement('div');
+    box.style.width = 'clamp(56px, 15vw, 96px)';
+    box.style.height = 'clamp(56px, 15vw, 96px)';
+    const el = document.createElement('avatar-frame');
+    el.setAttribute('theme', th); el.setAttribute('anim', k); el.setAttribute('size', 'auto');
+    box.appendChild(el);
+    const cap = document.createElement('figcaption');
+    cap.textContent = AF_ANIMS[k].label;
+    fig.appendChild(box); fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+}
+
+designs.addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  stage.setAttribute('theme', b.dataset.theme);
+  stage.setAttribute('anim', AF_THEMES[b.dataset.theme].anim || AF_MOTIONS_FOR(b.dataset.theme)[0]);
+  sync();
+});
+motions.addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  stage.setAttribute('anim', b.dataset.anim);
+  sync();
+});
+document.getElementById('big').addEventListener('click', e => {
+  const box = document.querySelector('.frame-box');
+  const on = box.classList.toggle('big');
+  e.currentTarget.classList.toggle('on', on);
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+  box.style.height = on ? 'min(512px, 100vw)' : '';
+  document.getElementById('stage').setAttribute('size', 'auto');
+});
+document.getElementById('mode').addEventListener('click', e => {
+  const dark = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', dark);
+  e.currentTarget.textContent = dark ? 'Light' : 'Dark';
+  e.currentTarget.setAttribute('aria-pressed', String(dark));
+});
+sync();
+</script>
+</body>
+</html>
