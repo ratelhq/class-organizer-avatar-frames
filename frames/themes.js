@@ -27,5 +27,11 @@ window.AF_THEMES = {
   girly: {
     label: 'Girly', dir: 'assets/girly/', anim: 'glint', light: 'assets/girly/light.png',
     motions: ['glint', 'sheen', 'runes', 'dust', 'drift', 'flicker']
+  },
+  lofi: {
+    label: 'Lofi', dir: 'assets/lofi/', anim: 'sheen',
+    light: 'assets/lofi/light.png', mask: 'assets/lofi/light.png',
+    mid: 'assets/lofi/scarf.png', midAnim: 'l-sway',
+    motions: ['sway', 'sheen', 'glint']
   }
 };

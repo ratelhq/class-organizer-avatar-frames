@@ -36,6 +36,7 @@
     flicker:    { label: 'Flicker',     parts: P.glow('tc'),                                front: 'l-pulse', ghost: true },
     speedlines: { label: 'Speed lines', parts: P.streak() + P.glow('tl'),                   front: 'l-breath' },
     iris:       { label: 'Iris',        parts: P.ring + P.spin() + P.sweep,                 front: '' },
+    sway:       { label: 'Sway',        parts: '',                                         front: '' },
     runes:      { label: 'Runes',       parts: P.spin(true) + P.ring + P.glow('tc'),        front: '' }
   };
 
@@ -46,7 +47,8 @@
     const t = THEMES()[theme] || {};
     const dir = t.dir || ('assets/' + theme + '/');
     const back = t.back === null ? null : (t.back || dir + 'back.png');
-    return { back: back, front: t.front || dir + 'front.png' };
+    const mid = t.mid ? t.mid : null;
+    return { back: back, front: t.front || dir + 'front.png', mid: mid };
   }
 
   class AvatarFrame extends HTMLElement {
@@ -72,10 +74,14 @@
       const size = this.getAttribute('size') || '320';
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
+      const midCls = (THEMES()[theme] || {}).midAnim || 'l-sway';
+      const midImg = p.mid ? `<img class="af-l af-mid ${midCls}" src="${abs(p.mid)}" alt="">` : '';
+      const cont = (THEMES()[theme] || {}).mask ? `;--lightmask:url('${abs(THEMES()[theme].mask)}')` : '';
       this.innerHTML =
-        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')">` +
+        `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')${cont}">` +
           `<div class="af-av">${AVATAR}</div>` +
           (p.back ? `<img class="af-l af-back" src="${p.back}" alt="">` : '') +
+          midImg +
           `<img class="af-l af-front ${A.front || ''}" src="${p.front}" alt="">` +
           ghost +
           `<div class="af-fx">${A.parts}</div>` +
