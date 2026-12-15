@@ -43,6 +43,17 @@
   const THEMES = () => window.AF_THEMES || {};
   const ORDER = () => Object.keys(THEMES());
 
+  /* a raster theme may ship smaller copies of its back layer; use them when
+     the frame is drawn small, and the full 512 whenever they are not declared */
+  function backFor(theme, size) {
+    const t = THEMES()[theme] || {};
+    const dir = t.dir || ('assets/' + theme + '/');
+    const n = parseFloat(size);
+    if (!isNaN(n) && n <= 32 && t.back32) return t.back32;
+    if (!isNaN(n) && n <= 128 && t.back128) return t.back128;
+    return t.back === null ? null : (t.back || dir + 'back.png');
+  }
+
   function paths(theme) {
     const t = THEMES()[theme] || {};
     const dir = t.dir || ('assets/' + theme + '/');
@@ -72,6 +83,7 @@
       const p = paths(theme);
       const abs = (u) => new URL(u, document.baseURI).href;
       const size = this.getAttribute('size') || '320';
+      const backSrc = backFor(theme, size);
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
       const midCls = (THEMES()[theme] || {}).midAnim || 'l-sway';
@@ -80,7 +92,7 @@
       this.innerHTML =
         `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')${cont}">` +
           `<div class="af-av">${AVATAR}</div>` +
-          (p.back ? `<img class="af-l af-back" src="${p.back}" alt="">` : '') +
+          (backSrc ? `<img class="af-l af-back" src="${abs(backSrc)}" alt="">` : '') +
           midImg +
           `<img class="af-l af-front ${A.front || ''}" src="${p.front}" alt="">` +
           ghost +

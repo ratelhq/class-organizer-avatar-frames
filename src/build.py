@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Build every design into assets/<theme>/{back,front,mid,light}.png.
 
-    python3 src/build.py            # every module in designs/
-    python3 src/build.py gotham     # just one design
+    python3 src/build.py            # every theme that has no supplied raster art
+    python3 src/build.py gotham     # just one theme
+    python3 src/build.py --force    # rebuild even raster themes (vector only)
+
+A theme whose art is supplied as raster is marked with assets/<theme>/raster.json
+and is never touched by this build: its back.png, front.png, mid.png and
+light.png are used exactly as delivered. The marker is a file in assets/, so
+nothing about it reaches the page.
 
 A design module exposes SCENES = {"name": callable}. The callable returns
 {"back": svg, "front": svg} and optionally "mid": svg, a layer that carries
@@ -34,11 +40,19 @@ def design_modules():
     return out
 
 
-def build_svgs(only=None):
+def is_raster(theme):
+    """True when the theme's art was supplied as painted rasters."""
+    return os.path.exists(os.path.join('assets', theme, 'raster.json'))
+
+
+def build_svgs(only=None, force=False):
     made = {}
     for mod in design_modules():
         for name, fn in getattr(mod, 'SCENES', {}).items():
             if only and name not in only:
+                continue
+            if is_raster(name) and not force:
+                print(f'skip {name}: supplied raster art, left as delivered')
                 continue
             layers = fn()
             d = os.path.join('assets', name)
@@ -89,8 +103,10 @@ def light_masks(made):
 
 
 if __name__ == '__main__':
-    only = set(sys.argv[1:]) or None
-    made = build_svgs(only)
+    args = sys.argv[1:]
+    force = '--force' in args
+    only = {a for a in args if not a.startswith('--')} or None
+    made = build_svgs(only, force)
     render(made)
     light_masks(made)
     print(json.dumps({k: v for k, v in made.items()}, indent=1))
