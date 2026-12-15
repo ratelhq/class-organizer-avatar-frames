@@ -28,7 +28,7 @@ def gotham():
     f2 = head(d)
     # parapet: the whole slab sits below the shoulder line
     slab = "M22 470 C22 434 34 414 62 408 L450 408 C478 414 490 434 490 470 Z"
-    f2 += shade(slab, op=.30, blur='b6', dy=5)
+    f2 += "<g filter='url(#b3)' opacity='.4'><path d='M22 470 C22 434 34 414 62 408 L450 408 C478 414 490 434 490 470 Z' fill='#000' transform='translate(0,3)'/></g>"
     f2 += piece(slab, 'stone', shadow=0, occ=0, hi=.45, sw=10)
     # moulded lip along the top edge, one continuous run of stone
     lip = "M40 404 L472 404 L472 416 L462 422 L462 428 L50 428 L50 422 L40 416 Z"
@@ -239,34 +239,35 @@ def spider():
     b += ("<defs><clipPath id='marginclip'><path clip-rule='evenodd' d='M0 0 H512 V512 H0 Z "
           "M256 256 m-225 0 a225 225 0 1 0 450 0 a225 225 0 1 0 -450 0 Z'/></clipPath></defs>")
     b += "<g clip-path='url(#marginclip)'>"
-    hub = (26, 22)
-    spokes = [-2, 12, 26, 40, 54]
-    rs = [214, 252, 290, 328, 366]
+    # strands radiating from the top-right corner of the margin, thick and few
+    hub = (508, 4)
+    spokes = [98, 122, 146, 170]
+    rs = [72, 106, 140]
     def sp(a, r):
         return (hub[0] + r * math.cos(math.radians(a)), hub[1] + r * math.sin(math.radians(a)))
     for a in spokes:
-        p0, p1 = sp(a, rs[0]), sp(a, rs[-1])
+        p0, p1 = sp(a, rs[0] - 34), sp(a, rs[-1] + 8)
         b += (f"<path d='M{f(p0[0])} {f(p0[1])} L{f(p1[0])} {f(p1[1])}' fill='none' "
-              f"stroke='#6f6656' stroke-width='2.3' opacity='.85'/>")
+              f"stroke='#6f6656' stroke-width='3' opacity='.85' stroke-linecap='round'/>")
+        b += (f"<path d='M{f(p0[0])} {f(p0[1])} L{f(p1[0])} {f(p1[1])}' fill='none' "
+              f"stroke='#a89e8b' stroke-width='1' opacity='.5'/>")
     for i in range(len(spokes) - 1):
         for j, r in enumerate(rs):
             p, q = sp(spokes[i], r), sp(spokes[i + 1], r)
             mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
-            cx, cy = mx + (hub[0] - mx) * .16, my + (hub[1] - my) * .16
+            cx, cy = mx + (hub[0] - mx) * .14, my + (hub[1] - my) * .14
             b += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
-                  f"stroke='#6f6656' stroke-width='{1.8 + .22*j:.2f}' opacity='{.78 - .09*j:.2f}'/>")
-    for r in (224, 260):
-        for a in spokes[1:3]:
-            x, y = sp(a, r)
-            b += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.4' fill='#ffffff' opacity='.7'/>"
+                  f"stroke='#6f6656' stroke-width='{3.2 - .3*j:.2f}' opacity='{.8 - .12*j:.2f}' "
+                  f"stroke-linecap='round'/>")
     b += "</g></svg>"
 
     d = palette()
     f2 = head(d)
     # the thread, from the top edge of the square down to the spider on the rim
-    sx, sy = 396, 246
-    f2 += f"<path d='M{sx} 8 C{sx-5} 70 {sx+4} 160 {sx} {sy-16}' fill='none' stroke='#efe9da' stroke-width='1.8' opacity='.8'/>"
-    f2 += f"<path d='M{sx+1} 8 C{sx-4} 70 {sx+5} 160 {sx+1} {sy-16}' fill='none' stroke='#8b8272' stroke-width='1' opacity='.5'/>"
+    sx, sy = 470, 208
+    f2 += f"<path d='M{sx} 4 C{sx-4} 60 {sx+3} 120 {sx} {sy-14}' fill='none' stroke='#efe9da' stroke-width='2.4' opacity='.9'/>"
+    f2 += f"<path d='M{sx+1} 4 C{sx-3} 60 {sx+4} 120 {sx+1} {sy-14}' fill='none' stroke='#7c7362' stroke-width='1.2' opacity='.6'/>"
+    f2 += f"<g filter='url(#b3)' opacity='.5'><path d='M{sx-4} {sy-16} L{sx+4} {sy-16}' stroke='#000' stroke-width='3'/></g>"
     # the spider: abdomen, head, eight legs with joints
     f2 += f"<g filter='url(#b3)' opacity='.4'><ellipse cx='{sx+2}' cy='{sy+10}' rx='15' ry='11' fill='#000'/></g>"
     legs = ((-6, -2, -18, -14, -30, -6), (-7, 2, -22, -2, -34, 6),

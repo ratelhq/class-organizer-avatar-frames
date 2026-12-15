@@ -227,6 +227,18 @@ def fantasy():
            f"opacity='.35'/>")
     fr += (f"<path d='M124 442 C116 404 132 370 162 358' fill='none' stroke='#ffffff' stroke-width='1.6' "
            f"opacity='.3'/>")
+    # three overlapping lames over the cap, each with a shadow beneath it
+    for i, (yb, wdt, gid2) in enumerate(((396, 5.6, 'iron2'), (416, 5.0, 'iron2'), (434, 4.4, 'iron2'))):
+        lam = (f"M102 {yb} C126 {yb-20} 178 {yb-30} 216 {yb-16} L216 {yb-4} "
+               f"C178 {yb-18} 126 {yb-8} 102 {yb+12} Z")
+        fr += f"<g filter='url(#b6)' opacity='.45'><path d='{lam}' fill='#05070a' transform='translate(0,5)'/></g>"
+        fr += piece(lam, gid2, shadow=0, occ=.45, hi=.55, lo=.4, sw=wdt)
+        fr += (f"<path d='M104 {yb+2} C128 {yb-16} 178 {yb-26} 214 {yb-12}' fill='none' "
+               f"stroke='#c8d1d8' stroke-width='1.6' opacity='.45'/>")
+        fr += glyphs([(126 + k * 22, yb - 12 - k * 4) for k in range(3)], size=7.0, seed=20 + i)
+    # rim light along the top edge of the cap
+    fr += ("<path d='M104 446 C96 402 116 358 156 344 C190 332 214 346 217 376' fill='none' "
+           "stroke='#ffffff' stroke-width='2.6' opacity='.55' filter='url(#b3)'/>")
     # runes cut into the cap
     fr += glyphs([(140 + k * 18, 392 - k * 8) for k in range(4)], size=8.6, seed=11)
     fr += glyphs([(160 + k * 16, 418 - k * 5) for k in range(3)], size=7.2, seed=12)
@@ -244,8 +256,8 @@ def fantasy():
         fr += (f"<path d='M{f(x-s2*.7)} {f(y-s2*.1)} Q{f(x)} {f(y-s2*.8)} {f(x+s2*.7)} {f(y-s2*.1)}' "
                f"fill='none' stroke='#fff6dc' stroke-width='1.1' opacity='.75'/>")
     # ---- circlet across the brow
-    circ = quad_band((168, 188), (256, 140), (344, 188), 24)
-    fr += shade(circ, op=.42, blur='b10', dy=8)
+    circ = quad_band((164, 196), (256, 134), (348, 196), 42)
+    fr += shade(circ, op=.55, blur='b6', dy=9)
     fr += piece(circ, 'iron2', shadow=5, occ=.45, hi=.5, lo=.3, sw=6)
     fr += (f"<path d='M168 188 Q256 140 344 188' fill='none' stroke='#ffffff' stroke-width='2.4' opacity='.5'/>")
     fr += (f"<path d='M168 210 Q256 162 344 210' fill='none' stroke='#000000' stroke-width='3' opacity='.4'/>")
@@ -452,19 +464,33 @@ def samurai():
     # hard lacquer specular
     fr += (f"<path d='M196 190 Q256 154 300 168' fill='none' stroke='#ffffff' stroke-width='5' opacity='.3' "
            f"filter='url(#b3)'/>")
-    # ---- the crest: two lacquered blades sweeping over the crown
-    for (a0, a1) in ((-90, -118), (-90, -62)):
-        bl = taper(a0, a1, 70, 186, 46, 13)
-        fr += shade(bl, op=.35, blur='b3', dy=4)
-        fr += piece(bl, 'lacR', shadow=3, occ=.4, hi=.6, lo=.3, sw=5)
-        fr += (f"<path d='{taper(a0, a1, 70, 186, 46, 13)}' fill='none' stroke='url(#gold)' stroke-width='2.2' "
-               f"opacity='.6'/>")
-    # centre boss where the blades are pinned
-    fr += piece("M256 138 L270 162 L256 188 L242 162 Z", 'gold', shadow=4, occ=.4, hi=.6, lo=.3, sw=5)
-    fr += "<circle cx='256' cy='162' r='5' fill='url(#brass)'/>"
-    fr += "<circle cx='254.4' cy='160.4' r='1.8' fill='#fff6dc' opacity='.9'/>"
+    # ---- the helmet bowl: a solid lacquered dome over the crown
+    bowl = ("M132 208 C132 140 178 92 256 92 C334 92 380 140 380 208 "
+            "C346 196 304 190 256 190 C208 190 166 196 132 208 Z")
+    fr += shade(bowl, op=.45, blur='b6', dy=7)
+    fr += piece(bowl, 'lacR', shadow=0, occ=.5, hi=.62, lo=.3, sw=12)
+    fr += "<path d='M186 202 C186 152 214 116 256 110' fill='none' stroke='#8a4a4e' stroke-width='3' opacity='.4'/>"
+    fr += "<path d='M326 202 C326 152 298 116 256 110' fill='none' stroke='#0d0507' stroke-width='4' opacity='.45'/>"
+    fr += ("<g filter='url(#b3)' opacity='.45'><path d='M170 186 C176 144 208 108 244 100' fill='none' "
+           "stroke='#ffffff' stroke-width='9'/></g>")
+    fr += ("<path d='M132 208 C166 196 208 190 256 190 C304 190 346 196 380 208' fill='none' "
+           "stroke='url(#gold)' stroke-width='5' opacity='.9'/>")
+    fr += ("<path d='M132 212 C166 200 208 194 256 194 C304 194 346 200 380 212' fill='none' "
+           "stroke='#1a0a0b' stroke-width='3' opacity='.5'/>")
+    # ---- the crest fin rising from the front of the bowl
+    fin = ("M242 100 C240 74 244 52 250 36 L262 36 C268 54 272 76 270 100 "
+           "C262 96 250 96 242 100 Z")
+    fr += shade(fin, op=.4, blur='b3', dy=4)
+    fr += piece(fin, 'gold', shadow=0, occ=.45, hi=.65, lo=.3, sw=6)
+    fr += "<path d='M247 98 C246 74 249 56 253 42' fill='none' stroke='#fff6dc' stroke-width='2.4' opacity='.7'/>"
+    fr += "<path d='M264 98 C266 76 264 56 260 42' fill='none' stroke='#6d5218' stroke-width='2' opacity='.5'/>"
+    # ---- maedate in front of the brow
+    fr += piece("M256 150 L274 168 L256 190 L238 168 Z", 'brass', shadow=0, occ=.4, hi=.6, lo=.3, sw=5)
+    fr += "<circle cx='256' cy='168' r='6' fill='url(#gold)'/>"
+    fr += "<circle cx='254' cy='166' r='2.2' fill='#fff6dc' opacity='.95'/>"
+    fr += "<path d='M256 190 C250 196 246 200 244 204' fill='none' stroke='#1a0a0b' stroke-width='3' opacity='.5'/>"
     # ---- silk cord knotted at the side of the brim
-    kx, ky = 342, 206
+    kx, ky = 336, 400
     fr += (f"<g filter='url(#b3)' opacity='.4'><ellipse cx='{kx+2}' cy='{ky+7}' rx='24' ry='12' fill='#000'/></g>")
     for sgn in (-1, 1):
         fr += (f"<ellipse cx='{f(kx + sgn*15)}' cy='{f(ky - 5)}' rx='15' ry='9' fill='url(#clothR)' "
@@ -543,12 +569,17 @@ def winter():
         fr += frost_fan(x, y, a + 180, ln, n, sp, sd)
     # ---- snow bank sitting on the ledge
     fr += (f"<g filter='url(#b10)' opacity='.28'><path d='{band(30, 152, 198, 232)}' fill='#6f8fa3'/></g>")
-    for (a, rr, rad, sd) in ((42, 222, 36, 21), (70, 216, 40, 22), (100, 216, 38, 23),
-                             (130, 220, 34, 24), (152, 226, 26, 25), (22, 230, 26, 26)):
-        x, y = pol(a, rr)
-        fr += piece(blob(x, y, rad, n=22, wob=.16, seed=sd), 'snow', shadow=0, occ=.34, hi=.55, lo=.26, sw=7)
-        fr += (f"<path d='M{f(x-rad*.55)} {f(y-rad*.4)} Q{f(x)} {f(y-rad*.9)} {f(x+rad*.5)} "
-               f"{f(y-rad*.35)}' fill='none' stroke='#ffffff' stroke-width='3.4' opacity='.65'/>")
+    bank = ("M52 472 C58 436 92 414 138 410 C182 398 226 396 268 398 "
+            "C318 400 366 408 400 420 C440 430 456 450 458 472 Z")
+    fr += ("<g filter='url(#b10)' opacity='.30'><path d='"
+           + bank + "' fill='#5f7f92' transform='translate(0,8)'/></g>")
+    fr += piece(bank, 'snow', shadow=0, occ=.30, hi=.55, lo=.24, sw=14)
+    fr += ("<path d='M56 468 C62 436 94 416 138 412 C182 400 226 398 268 400 "
+           "C316 402 364 410 398 422 C436 432 452 450 454 468' fill='none' "
+           "stroke='#ffffff' stroke-width='7' opacity='.55' filter='url(#b3)'/>")
+    fr += ("<path d='M60 458 C68 430 98 422 140 418 C184 408 226 406 268 408 "
+           "C314 410 360 416 396 428 C432 438 448 452 450 462' fill='none' "
+           "stroke='#cfe4f2' stroke-width='5' opacity='.45'/>")
     # ---- the scarf across the shoulders, one end lifting
     sc = ("M108 410 C144 378 196 364 256 364 C316 364 368 378 404 410 "
           "L404 448 C366 414 314 400 256 400 C198 400 146 414 108 448 Z")
@@ -615,7 +646,7 @@ def baroque():
     # ---- four gilded corner pieces, anchored on the rim
     for a in (44, 136, 224, 316):
         x, y = pol(a, 216)
-        fr += (f"<g transform='translate({f(x)},{f(y)}) rotate({f(a-90)}) scale(1.12)'>{_acanthus()}</g>")
+        fr += (f"<g transform='translate({f(x)},{f(y)}) rotate({f(a-90)}) scale(1.62)'>{_acanthus()}</g>")
     # ---- velvet mantle across the shoulders
     drape = ("M78 398 Q256 428 434 398 C434 452 402 478 348 478 L164 478 "
              "C110 478 78 452 78 398 Z")
