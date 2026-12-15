@@ -37,7 +37,9 @@
     speedlines: { label: 'Speed lines', parts: P.streak() + P.glow('tl'),                   front: 'l-breath' },
     iris:       { label: 'Iris',        parts: P.ring + P.spin() + P.sweep,                 front: '' },
     sway:       { label: 'Sway',        parts: '',                                         front: '' },
-    runes:      { label: 'Runes',       parts: P.spin(true) + P.ring + P.glow('tc'),        front: '' }
+    runes:      { label: 'Runes',       parts: P.spin(true) + P.ring + P.glow('tc'),        front: '' },
+    /* a theme with a rendered sequence carries its own motion: see seq below */
+    storm:      { label: 'Storm',       parts: '',                                          front: '' }
   };
 
   const THEMES = () => window.AF_THEMES || {};
@@ -84,6 +86,7 @@
       const abs = (u) => new URL(u, document.baseURI).href;
       const size = this.getAttribute('size') || '320';
       const backSrc = backFor(theme, size);
+      const seq = T0.seq ? `<img class="af-l af-seq" src="${abs(T0.seq)}" alt="">` : '';
       const s = size === 'auto' ? '100%' : (/%|px|em|rem|vw/.test(size) ? size : size + 'px');
       const ghost = A.ghost ? `<img class="af-ghost l-flick" src="${p.front}" alt="">` : '';
       const midCls = (THEMES()[theme] || {}).midAnim || 'l-sway';
@@ -93,6 +96,7 @@
         `<div class="af" data-anim="${anim}" data-theme="${theme}" style="--s:${s};--artf:url('${abs(T0.light || p.front)}')${cont}">` +
           `<div class="af-av">${AVATAR}</div>` +
           (backSrc ? `<img class="af-l af-back" src="${abs(backSrc)}" alt="">` : '') +
+          seq +
           midImg +
           `<img class="af-l af-front ${A.front || ''}" src="${p.front}" alt="">` +
           ghost +

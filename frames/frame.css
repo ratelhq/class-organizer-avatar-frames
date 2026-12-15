@@ -57,6 +57,8 @@
 /* a part that carries the artwork's own alpha as a mask: the moving light
    only ever lands on the frame, never on empty space. Both layers are unioned,
    so a design with its frame in back.png gets lit just like one that is not. */
+.af-seq { z-index: 1; }
+
 .af-p.m {
   -webkit-mask-image: var(--artf);
   mask-image: var(--artf);
@@ -239,6 +241,6 @@
    ========================================================================== */
 /* turn is bound per design: a circular element that genuinely rotates */
 @media (prefers-reduced-motion: reduce) {
-  .af-fx, .af-ghost { display: none !important; }
+  .af-fx, .af-ghost, .af-seq { display: none !important; }
   .af-l, .af-p i, .af-p b { animation: none !important; }
 }

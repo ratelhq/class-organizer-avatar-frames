@@ -16,8 +16,10 @@
    ========================================================================== */
 window.AF_THEMES = {
   gotham: {
-    label: 'Gotham', dir: 'assets/gotham/', anim: 'sheen', light: 'assets/gotham/light.png',
-    motions: ['sheen', 'runes', 'dust', 'drift', 'flicker']
+    label: 'Gotham', dir: 'assets/gotham/', anim: 'storm', light: 'assets/gotham/light.png',
+    seq: 'assets/gotham/storm.webp',
+    back128: 'assets/gotham/back-128.png', back32: 'assets/gotham/back-32.png',
+    motions: ['storm']
   },
   akatsuki: {
     label: 'Akatsuki', dir: 'assets/akatsuki/', anim: 'drift', light: 'assets/akatsuki/light.png',
