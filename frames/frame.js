@@ -11,7 +11,7 @@
                 [88, 60, -3.6], [35, 16, -1.4]]
     .map(([x, y, d]) => `<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
 
-  const STREAKS = [[26, 0], [52, -1.3], [74, -2.6]]
+  const STREAKS = [[22, 0], [38, -.9], [54, -1.8], [68, -2.7], [82, -3.4]]
     .map(([y, d]) => `<i style="top:${y}%;animation-delay:${d}s"></i>`).join('');
 
   const P = {

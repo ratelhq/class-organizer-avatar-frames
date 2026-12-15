@@ -122,7 +122,7 @@
 
 /* ---- part: thread / line ---- */
 .p-line > i {
-  position: absolute; left: 50%; top: 0; width: 1.6%; height: 44%;
+  position: absolute; left: 50%; top: 0; width: 2%; height: 54%;
   margin-left: -.8%;
   transform-origin: 50% 0;
   background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.75));
@@ -132,8 +132,8 @@
 /* ---- part: small drop ---- */
 .p-drop > i {
   position: absolute; left: 50%; top: 26%;
-  width: 5%; height: 5%; margin-left: -2.5%; border-radius: 50%;
-  background: radial-gradient(closest-side, #fffdf6, rgba(255,255,255,.35) 60%, rgba(255,255,255,0));
+  width: 7.5%; height: 7.5%; margin-left: -3.75%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf6, rgba(255,255,255,.55) 42%, rgba(255,255,255,0) 100%);
   animation-name: afDrop;
 }
 
@@ -159,7 +159,7 @@
 @keyframes afStreak { 0% { transform: translate3d(-55%,0,0); opacity:0 } 20% { opacity:.85 }
                       80% { opacity:.85 } 100% { transform: translate3d(55%,0,0); opacity:0 } }
 @keyframes afLine   { 0%,100% { transform: scaleY(.97) } 50% { transform: scaleY(1.05) } }
-@keyframes afDrop   { 0%,100% { transform: translate3d(0,-6px,0) } 50% { transform: translate3d(0,12px,0) } }
+@keyframes afDrop   { 0%,100% { transform: translate3d(0,-12px,0) } 50% { transform: translate3d(0,22px,0) } }
 @keyframes afRot    { 0%,100% { transform: rotate(-1.1deg) } 50% { transform: rotate(1.1deg) } }
 @keyframes afDrift  { 0%,100% { transform: translate3d(-3px,2px,0) rotate(-1.3deg) scale(1.008) }
                       50% { transform: translate3d(3px,-2px,0) rotate(1.3deg) scale(.997) } }
