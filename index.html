@@ -2,178 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Class Organizer - admin cadre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Organizer avatar frames</title>
 <style>
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;
-  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;transition:background-color .25s ease,color .25s ease}
-body[data-theme="dark"]{background:#121212;color:#e9edf2}
-body[data-theme="light"]{background:#ffffff;color:#121212}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:20px clamp(16px,4vw,40px)}
-.eyebrow{margin:0;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  letter-spacing:.2em;text-transform:uppercase;opacity:.45}
-.segs{display:flex;gap:10px;flex-wrap:wrap}
-.seg{display:inline-flex;border-radius:10px;overflow:hidden;border:1px solid currentColor;border-color:rgba(127,127,127,.35)}
-.seg button{appearance:none;background:none;border:0;border-right:1px solid rgba(127,127,127,.22);
-  font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;
-  padding:9px 13px;cursor:pointer;color:inherit;opacity:.55;transition:opacity .15s,background-color .15s}
-.seg button:last-child{border-right:0}
-.seg button:hover{opacity:.85}
-.seg button[aria-pressed="true"]{opacity:1;background:rgba(127,127,127,.16)}
-main{flex:1;display:flex;align-items:center;justify-content:center;position:relative;
-  padding:clamp(20px,5vh,60px) clamp(16px,4vw,40px) clamp(64px,10vh,96px)}
-.panel{display:none;align-items:center;gap:clamp(18px,3.4vw,44px)}
-.panel[data-on]{display:flex}
-@media (max-width:640px){.panel[data-on]{flex-direction:column;gap:20px}}
-/* frame host */
-.branded-avatar{position:relative;display:block;flex:none}
-.branded-avatar .av-clip{position:absolute;inset:12%;border-radius:50%;overflow:hidden}
-.branded-avatar .av-clip svg{display:block;width:100%;height:100%}
-.branded-avatar .branded-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.branded-name{display:inline-block;white-space:nowrap}
-.stage{width:var(--frame);height:var(--frame)}
-:root{--frame:clamp(190px,32vw,340px)}
-.mini{position:absolute;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vh,28px);
-  display:flex;align-items:center;gap:9px;opacity:.42}
-.mini .px{font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em}
-/* one quiet pass each time a frame is shown */
-body .fx-gotham .gt-sheen{animation:np-gt-sheen 3.6s cubic-bezier(.35,.05,.25,1) 1 both}
-body .fx-akatsuki .ak-lobes{animation:np-ak-drift 14s ease-in-out 1 both}
-body .fx-wanted .wt-paper{animation:np-wt-settle 1.8s cubic-bezier(.2,.7,.2,1) 1 both}
-body .fx-wanted .wt-flap{animation:np-wt-flap 2.4s cubic-bezier(.3,.7,.2,1) .35s 1 both}
-body .fx-gear .gr-body{animation:np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) 1 both}
-@keyframes np-gt-sheen{0%{transform:rotate(-30deg);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:rotate(320deg);opacity:0}}
-@keyframes np-ak-drift{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
-@keyframes np-wt-settle{from{transform:rotate(-1.4deg)}to{transform:rotate(0)}}
-@keyframes np-wt-flap{from{transform:rotate(-3.2deg)}to{transform:rotate(0)}}
-@keyframes np-gr-seat{from{transform:rotate(-8deg)}to{transform:rotate(0)}}
-.fx-gotham .gt-sheen,.fx-akatsuki .ak-lobes,.fx-wanted .wt-paper,.fx-gear .gr-body{
-  transform-box:fill-box;transform-origin:center}
-.fx-wanted .wt-flap,.fx-gear .gr-body{transform-box:view-box;transform-origin:100px 100px}
-@media (prefers-reduced-motion:reduce){body *{animation:none!important}}
-
-/* 01 Gotham - nameplate */
-.branded-name.name-gotham {
-  font-family: 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: calc(var(--name-size) * 0.92);
-  line-height: 1.1;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #39414a;
+:root {
+  --bg: #f2f0ec; --fg: #171a1d; --muted: #6d7378; --line: #d9d5cd;
+  --btn: #ffffff; --btnon: #171a1d; --btntext: #ffffff;
+  --name: #1b2126;
 }
-[data-theme='dark'] .branded-name.name-gotham,
-.dark .branded-name.name-gotham {
-  color: #c6d0da;
+body.dark {
+  --bg: #121212; --fg: #eef1f3; --muted: #8d9297; --line: #2a2c2f;
+  --btn: #1c1e21; --btnon: #eef1f3; --btntext: #121212;
+  --name: #e6ebef;
 }
-
-/* 01 Gotham - motion (one sheen pass, then rest) */
-.fx-gotham .gt-sheen {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: np-gt-sheen 3.6s cubic-bezier(.35,.05,.25,1) var(--D, 0s) both;
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; display: flex; flex-direction: column;
+  transition: background .25s ease, color .25s ease;
 }
-@keyframes np-gt-sheen {
-  0%   { transform: rotate(-30deg); opacity: 0; }
-  15%  { opacity: .5; }
-  85%  { opacity: .5; }
-  100% { transform: rotate(320deg); opacity: 0; }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px clamp(18px, 5vw, 40px) 0;
 }
-/* 02 Akatsuki - nameplate */
-.branded-name.name-akatsuki {
-  font-family: 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-  font-weight: 900;
-  font-size: calc(var(--name-size) * 0.96);
-  line-height: 1.08;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #a5202a;
+.mark { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mode {
+  border: 1px solid var(--line); background: var(--btn); color: var(--fg);
+  font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
 }
-[data-theme='dark'] .branded-name.name-akatsuki,
-.dark .branded-name.name-akatsuki {
-  color: #e2606a;
+main {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(20px, 3.4vh, 34px); padding: 26px 18px 40px;
 }
-
-/* 02 Akatsuki - motion (half-lobe drift) */
-.fx-akatsuki .ak-lobes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: np-ak-drift 14s ease-in-out var(--D, 0s) infinite;
+.stage { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.frame {
+  position: relative;
+  width: clamp(220px, 62vw, 340px); height: clamp(220px, 62vw, 340px);
 }
-@keyframes np-ak-drift {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-20deg); }
+.frame .avatar {
+  position: absolute; inset: 12%; border-radius: 50%; overflow: hidden;
+  background: #31465c;
 }
-/* 03 Wanted - nameplate */
-.branded-name.name-wanted {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 700;
-  font-style: italic;
-  font-size: calc(var(--name-size) * 0.98);
-  line-height: 1.12;
-  letter-spacing: 0.04em;
-  color: #6b4a2a;
+.frame .avatar .avsvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer.front { will-change: transform; }
+.names { text-align: center; }
+.names .name {
+  font-size: 19px; letter-spacing: .16em; text-transform: uppercase; color: var(--name);
+  font-weight: 600;
 }
-[data-theme='dark'] .branded-name.name-wanted,
-.dark .branded-name.name-wanted {
-  color: #d9bd8c;
+.names .role { margin-top: 5px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.switcher { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.sw {
+  border: 1px solid var(--line); background: var(--btn); color: var(--fg);
+  font: inherit; font-size: 14px; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
-
-/* 03 Wanted - motion (settles, corner drops) */
-.fx-wanted .wt-paper {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: np-wt-settle 1.8s cubic-bezier(.2,.7,.2,1) var(--D, 0s) both;
+.sw.on { background: var(--btnon); color: var(--btntext); border-color: var(--btnon); }
+.check { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.t { position: relative; width: 20px; height: 20px; display: inline-block; }
+.t b { position: absolute; inset: 12%; border-radius: 50%; background: #31465c; display: block; }
+.t img { position: absolute; inset: 0; width: 20px; height: 20px; display: block; }
+@keyframes settleUp {
+  0%   { transform: translateY(-9px) scale(1.015); }
+  62%  { transform: translateY(1.5px) scale(.998); }
+  100% { transform: none; }
 }
-.fx-wanted .wt-flap {
-  transform-box: view-box;
-  transform-origin: 100px 100px;
-  animation: np-wt-flap 2.4s cubic-bezier(.3,.7,.2,1) calc(var(--D, 0s) + 0.35s) both;
+@keyframes settleTilt {
+  0%   { transform: translateY(-8px) rotate(-5deg); }
+  60%  { transform: translateY(1px) rotate(1.2deg); }
+  100% { transform: none; }
 }
-@keyframes np-wt-settle {
-  from { transform: rotate(-1.4deg); }
-  to   { transform: rotate(0deg); }
+@keyframes settleSway {
+  0%   { transform: rotate(-8deg) scale(1.02); }
+  58%  { transform: rotate(2.5deg) scale(.999); }
+  100% { transform: none; }
 }
-@keyframes np-wt-flap {
-  from { transform: rotate(-3.2deg); }
-  to   { transform: rotate(0deg); }
+body[data-theme="gotham"]   .layer.front { animation: settleUp 900ms cubic-bezier(.2,.8,.2,1) both; }
+body[data-theme="akatsuki"] .layer.front { animation: settleTilt 1050ms cubic-bezier(.2,.8,.2,1) both; }
+body[data-theme="girly"]    .layer.front { animation: settleSway 1200ms cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .layer.front { animation: none !important; } }
+@media (max-width: 520px) {
+  .stage { gap: 18px; }
+  .names .name { font-size: 16px; }
+  .sw { padding: 8px 14px; font-size: 13px; }
 }
-/* 04 Gear - nameplate */
-.branded-name.name-gear {
-  font-family: 'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  font-size: calc(var(--name-size) * 0.94);
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #333c46;
-}
-[data-theme='dark'] .branded-name.name-gear,
-.dark .branded-name.name-gear {
-  color: #dbe3ea;
-}
-
-/* 04 Gear - motion (rocks into its detent) */
-.fx-gear .gr-body {
-  transform-box: view-box;
-  transform-origin: 100px 100px;
-  animation: np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) var(--D, 0s) both;
-}
-@keyframes np-gr-seat {
-  from { transform: rotate(-8deg); }
-  to   { transform: rotate(0deg); }
-}
-:root{--nm:clamp(1.45rem,4vw,2.5rem)}
 </style>
 </head>
-<body data-theme="dark">
-<header><p class="eyebrow">Class Organizer</p><div class="segs"><nav class="seg" id="themes" aria-label="Frame"><button data-t="gotham" aria-pressed="true">Gotham</button><button data-t="akatsuki" aria-pressed="false">Akatsuki</button><button data-t="wanted" aria-pressed="false">Wanted</button><button data-t="gear" aria-pressed="false">Gear</button></nav><nav class="seg" id="modes" aria-label="Surface"><button data-m="dark" aria-pressed="true">Dark</button><button data-m="light" aria-pressed="false">Light</button></nav></div></header>
-<main><section class="panel" data-on data-t="gotham"><div class="branded-avatar stage"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
+<body class="light" data-theme="gotham">
+<header>
+  <span class="mark">Class Organizer</span>
+  <button class="mode" id="mode" aria-pressed="false">Dark</button>
+</header>
+<main>
+  <div class="stage">
+    <div class="frame" id="frame">
+      <div class="avatar"><svg class="avsvg" viewBox="0 0 152 152" class="av" aria-hidden="true">
   <rect width="152" height="152" fill="#31465c" />
   <circle cx="76" cy="74" r="54" fill="#3d5670" />
   <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
@@ -194,234 +121,45 @@ body .fx-gear .gr-body{animation:np-gr-seat 3.4s cubic-bezier(.45,0,.25,1) 1 bot
   <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
   <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
   <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-gotham" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs>
-  <linearGradient id="gt-band-gothammain" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#48525c" />
-    <stop offset="0.55" stop-color="#333b44" />
-    <stop offset="1" stop-color="#232a31" />
-  </linearGradient>
-</defs>
-<circle cx="100" cy="100" r="88" stroke="url(#gt-band-gothammain)" stroke-width="16" />
-<circle cx="100" cy="100" r="95" stroke="#7d8894" stroke-width="2" />
-<circle cx="100" cy="100" r="81" stroke="#7d8894" stroke-width="2" />
-<circle cx="100" cy="100" r="88" stroke="#c9a227" stroke-width="2" />
-<circle class="gt-sheen" cx="100" cy="100" r="88" stroke="#eaf1f7" stroke-width="9" stroke-linecap="round" stroke-dasharray="11 542" opacity="0.22" />
-<path class="gt-crest" fill="#c9a227" stroke="#151a1f" stroke-width="2" stroke-linejoin="round" d="M100 8.6 L92.9 -0.6 L90 5.6 C84.8 6 75.6 8.4 67.6 15.6 C75.6 13 87.8 14.4 100 17.6 C112.2 14.4 124.4 13 132.5 15.6 C124.9 8.4 115.9 6 110 5.6 L107.1 -0.6 Z" /></svg></div><span class="branded-name name-gotham" style="--name-size:var(--nm)">Youssef Benali</span><div class="mini"><div class="branded-avatar" style="width:20px;height:20px"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-gotham" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs>
-  <linearGradient id="gt-band-gotham1" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#48525c" />
-    <stop offset="0.55" stop-color="#333b44" />
-    <stop offset="1" stop-color="#232a31" />
-  </linearGradient>
-</defs>
-<circle cx="100" cy="100" r="88" stroke="url(#gt-band-gotham1)" stroke-width="16" />
-<circle cx="100" cy="100" r="95" stroke="#7d8894" stroke-width="2" />
-<circle cx="100" cy="100" r="81" stroke="#7d8894" stroke-width="2" />
-<circle cx="100" cy="100" r="88" stroke="#c9a227" stroke-width="2" />
-<circle class="gt-sheen" cx="100" cy="100" r="88" stroke="#eaf1f7" stroke-width="9" stroke-linecap="round" stroke-dasharray="11 542" opacity="0.22" />
-<path class="gt-crest" fill="#c9a227" stroke="#151a1f" stroke-width="2" stroke-linejoin="round" d="M100 8.6 L92.9 -0.6 L90 5.6 C84.8 6 75.6 8.4 67.6 15.6 C75.6 13 87.8 14.4 100 17.6 C112.2 14.4 124.4 13 132.5 15.6 C124.9 8.4 115.9 6 110 5.6 L107.1 -0.6 Z" /></svg></div><span class="px">20px</span></div></section><section class="panel" data-t="akatsuki"><div class="branded-avatar stage"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-akatsuki" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path class="ak-lobes" fill="#a5202a" fill-rule="evenodd" stroke="#f4f0e6" stroke-width="2.2" stroke-linejoin="round" d="M70.11 17.87 A56.25 56.25 0 0 1 129.89 17.87 A56.25 56.25 0 0 1 175.69 56.3 A56.25 56.25 0 0 1 186.07 115.18 A56.25 56.25 0 0 1 156.18 166.95 A56.25 56.25 0 0 1 100 187.4 A56.25 56.25 0 0 1 43.82 166.95 A56.25 56.25 0 0 1 13.93 115.18 A56.25 56.25 0 0 1 24.31 56.3 A56.25 56.25 0 0 1 70.11 17.87 Z M21.4 100A78.6 78.6 0 1 0 178.6 100A78.6 78.6 0 1 0 21.4 100Z" />
-<circle cx="100" cy="100" r="84.5" stroke="#6d1319" stroke-width="2" opacity="0.7" /></svg></div><span class="branded-name name-akatsuki" style="--name-size:var(--nm)">Youssef Benali</span><div class="mini"><div class="branded-avatar" style="width:20px;height:20px"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-akatsuki" viewBox="0 0 200 200" fill="none" aria-hidden="true"><path class="ak-lobes" fill="#a5202a" fill-rule="evenodd" stroke="#f4f0e6" stroke-width="2.2" stroke-linejoin="round" d="M70.11 17.87 A56.25 56.25 0 0 1 129.89 17.87 A56.25 56.25 0 0 1 175.69 56.3 A56.25 56.25 0 0 1 186.07 115.18 A56.25 56.25 0 0 1 156.18 166.95 A56.25 56.25 0 0 1 100 187.4 A56.25 56.25 0 0 1 43.82 166.95 A56.25 56.25 0 0 1 13.93 115.18 A56.25 56.25 0 0 1 24.31 56.3 A56.25 56.25 0 0 1 70.11 17.87 Z M21.4 100A78.6 78.6 0 1 0 178.6 100A78.6 78.6 0 1 0 21.4 100Z" />
-<circle cx="100" cy="100" r="84.5" stroke="#6d1319" stroke-width="2" opacity="0.7" /></svg></div><span class="px">20px</span></div></section><section class="panel" data-t="wanted"><div class="branded-avatar stage"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-wanted" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g class="wt-paper">
-  <path fill="#e3d4af" fill-rule="evenodd" stroke="#241f19" stroke-width="2.2" stroke-linejoin="round" d="M100 7.6 L126.06 11.25 L148.45 24.61 L170.1 39.26 L182.73 62.22 L193.92 86.5 L189.45 112.86 L183.26 138.02 L170.61 161.19 L149.47 176.98 L126.94 191.75 L100 186.75 L73.67 189.68 L50.96 176.31 L29.34 161.22 L14.27 139.15 L10.44 112.88 L9.73 87.02 L18.94 62.98 L28.09 37.69 L50.24 22.57 L73.77 10.67 Z M19 100A81 81 0 1 0 181 100A81 81 0 1 0 19 100Z" />
-  <circle cx="100" cy="100" r="84.5" stroke="#241f19" stroke-width="2" opacity="0.5" />
-  <circle cx="18.5" cy="58.4" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-  <circle cx="175.6" cy="52.9" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-  <circle cx="145.2" cy="184.4" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-</g>
-<g class="wt-flap">
-  <path fill="#e3d4af" stroke="#241f19" stroke-width="2.2" stroke-linejoin="round" d="M184.02 132.25 L183.02 172.17 L146.63 174.63 Z" />
-  <path fill="#241f19" fill-opacity="0.16" d="M184.02 132.25 L183.02 172.17 L165.33 153.44 Z" />
-  <path stroke="#241f19" stroke-width="2" stroke-linecap="round" d="M184.02 132.25 L146.63 174.63" />
-</g></svg></div><span class="branded-name name-wanted" style="--name-size:var(--nm)">Youssef Benali</span><div class="mini"><div class="branded-avatar" style="width:20px;height:20px"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-wanted" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g class="wt-paper">
-  <path fill="#e3d4af" fill-rule="evenodd" stroke="#241f19" stroke-width="2.2" stroke-linejoin="round" d="M100 7.6 L126.06 11.25 L148.45 24.61 L170.1 39.26 L182.73 62.22 L193.92 86.5 L189.45 112.86 L183.26 138.02 L170.61 161.19 L149.47 176.98 L126.94 191.75 L100 186.75 L73.67 189.68 L50.96 176.31 L29.34 161.22 L14.27 139.15 L10.44 112.88 L9.73 87.02 L18.94 62.98 L28.09 37.69 L50.24 22.57 L73.77 10.67 Z M19 100A81 81 0 1 0 181 100A81 81 0 1 0 19 100Z" />
-  <circle cx="100" cy="100" r="84.5" stroke="#241f19" stroke-width="2" opacity="0.5" />
-  <circle cx="18.5" cy="58.4" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-  <circle cx="175.6" cy="52.9" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-  <circle cx="145.2" cy="184.4" r="3.1" fill="#a8804a" stroke="#241f19" stroke-width="2" />
-</g>
-<g class="wt-flap">
-  <path fill="#e3d4af" stroke="#241f19" stroke-width="2.2" stroke-linejoin="round" d="M184.02 132.25 L183.02 172.17 L146.63 174.63 Z" />
-  <path fill="#241f19" fill-opacity="0.16" d="M184.02 132.25 L183.02 172.17 L165.33 153.44 Z" />
-  <path stroke="#241f19" stroke-width="2" stroke-linecap="round" d="M184.02 132.25 L146.63 174.63" />
-</g></svg></div><span class="px">20px</span></div></section><section class="panel" data-t="gear"><div class="branded-avatar stage"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-gear" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs>
-  <linearGradient id="gr-band-gearmain" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#8b959f" />
-    <stop offset="1" stop-color="#5f6973" />
-  </linearGradient>
-</defs>
-<g class="gr-body">
-  <path fill="url(#gr-band-gearmain)" fill-rule="evenodd" stroke="#22272c" stroke-width="2" stroke-linejoin="round" d="M80.09 13.77 L87.53 5.32 L112.47 5.32 L119.91 13.77 L134.58 18.54 L145.57 16.07 L165.74 30.73 L166.79 41.94 L175.86 54.42 L186.2 58.89 L193.9 82.6 L188.16 92.29 L188.16 107.71 L193.9 117.4 L186.2 141.11 L175.86 145.58 L166.79 158.06 L165.74 169.27 L145.57 183.93 L134.58 181.46 L119.91 186.23 L112.47 194.68 L87.53 194.68 L80.09 186.23 L65.42 181.46 L54.43 183.93 L34.26 169.27 L33.21 158.06 L24.14 145.58 L13.8 141.11 L6.1 117.4 L11.84 107.71 L11.84 92.29 L6.1 82.6 L13.8 58.89 L24.14 54.42 L33.21 41.94 L34.26 30.73 L54.43 16.07 L65.42 18.54 Z M19 100A81 81 0 1 0 181 100A81 81 0 1 0 19 100Z" />
-  <path fill="#c0342b" stroke="#22272c" stroke-width="2" stroke-linejoin="round" d="M175.86 54.42 L186.2 58.89 L193.9 82.6 L188.16 92.29 Z" />
-  <circle cx="100" cy="100" r="84.5" stroke="#22272c" stroke-width="2" opacity="0.28" />
-</g></svg></div><span class="branded-name name-gear" style="--name-size:var(--nm)">Youssef Benali</span><div class="mini"><div class="branded-avatar" style="width:20px;height:20px"><div class="av-clip"><svg viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div><svg class="branded-fx fx-gear" viewBox="0 0 200 200" fill="none" aria-hidden="true"><defs>
-  <linearGradient id="gr-band-gear4" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#8b959f" />
-    <stop offset="1" stop-color="#5f6973" />
-  </linearGradient>
-</defs>
-<g class="gr-body">
-  <path fill="url(#gr-band-gear4)" fill-rule="evenodd" stroke="#22272c" stroke-width="2" stroke-linejoin="round" d="M80.09 13.77 L87.53 5.32 L112.47 5.32 L119.91 13.77 L134.58 18.54 L145.57 16.07 L165.74 30.73 L166.79 41.94 L175.86 54.42 L186.2 58.89 L193.9 82.6 L188.16 92.29 L188.16 107.71 L193.9 117.4 L186.2 141.11 L175.86 145.58 L166.79 158.06 L165.74 169.27 L145.57 183.93 L134.58 181.46 L119.91 186.23 L112.47 194.68 L87.53 194.68 L80.09 186.23 L65.42 181.46 L54.43 183.93 L34.26 169.27 L33.21 158.06 L24.14 145.58 L13.8 141.11 L6.1 117.4 L11.84 107.71 L11.84 92.29 L6.1 82.6 L13.8 58.89 L24.14 54.42 L33.21 41.94 L34.26 30.73 L54.43 16.07 L65.42 18.54 Z M19 100A81 81 0 1 0 181 100A81 81 0 1 0 19 100Z" />
-  <path fill="#c0342b" stroke="#22272c" stroke-width="2" stroke-linejoin="round" d="M175.86 54.42 L186.2 58.89 L193.9 82.6 L188.16 92.29 Z" />
-  <circle cx="100" cy="100" r="84.5" stroke="#22272c" stroke-width="2" opacity="0.28" />
-</g></svg></div><span class="px">20px</span></div></section></main>
+</svg></div>
+      <img class="layer back" id="back" src="assets/gotham-back.png" alt="">
+      <img class="layer front" id="front" src="assets/gotham-front.png" alt="">
+    </div>
+    <div class="names">
+      <div class="name" id="name">Youssef Benali</div>
+      <div class="role" id="role">Class admin</div>
+    </div>
+  </div>
+  <nav class="switcher" id="sw"><button class="sw on" data-theme="gotham">Gotham</button><button class="sw" data-theme="akatsuki">Akatsuki</button><button class="sw" data-theme="girly">Girly</button></nav>
+  <div class="check"><span>at 20px</span><i class="t" data-t="gotham"><b class="tav"></b><img src="assets/gotham-back.png" alt=""><img src="assets/gotham-front.png" alt=""></i><i class="t" data-t="akatsuki"><b class="tav"></b><img src="assets/akatsuki-back.png" alt=""><img src="assets/akatsuki-front.png" alt=""></i><i class="t" data-t="girly"><b class="tav"></b><img src="assets/girly-back.png" alt=""><img src="assets/girly-front.png" alt=""></i></div>
+</main>
 <script>
-var body=document.body;
-function pick(t){
-  document.querySelectorAll(".panel").forEach(function(p){p.toggleAttribute("data-on",p.dataset.t===t);});
-  document.querySelectorAll("#themes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===t));});
-  var on=document.querySelector(".panel[data-on]"); if(on){void on.offsetWidth;}
+const T = {
+  gotham:   { name: "Youssef Benali", role: "Class admin" },
+  akatsuki: { name: "Youssef Benali", role: "Class admin" },
+  girly:    { name: "Youssef Benali", role: "Class admin" }
+};
+const body = document.body, back = document.getElementById('back'), front = document.getElementById('front');
+const pre = {};
+Object.keys(T).forEach(k => { ['back','front'].forEach(l => { const i = new Image(); i.src = 'assets/' + k + '-' + l + '.png'; }); });
+function set(theme) {
+  body.dataset.theme = theme;
+  back.src = 'assets/' + theme + '-back.png';
+  front.src = 'assets/' + theme + '-front.png';
+  document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.theme === theme));
+  front.style.animation = 'none';
+  void front.offsetWidth;
+  front.style.animation = '';
 }
-document.querySelectorAll("#themes button").forEach(function(b){b.addEventListener("click",function(){pick(b.dataset.t);});});
-document.querySelectorAll("#modes button").forEach(function(b){b.addEventListener("click",function(){
-  body.dataset.theme=b.dataset.m;
-  document.querySelectorAll("#modes button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
-});});
+document.getElementById('sw').addEventListener('click', e => {
+  const b = e.target.closest('.sw'); if (b) set(b.dataset.theme);
+});
+document.getElementById('mode').addEventListener('click', e => {
+  const dark = !body.classList.contains('dark');
+  body.classList.toggle('dark', dark);
+  e.currentTarget.textContent = dark ? 'Light' : 'Dark';
+  e.currentTarget.setAttribute('aria-pressed', String(dark));
+});
 </script>
 </body>
 </html>
