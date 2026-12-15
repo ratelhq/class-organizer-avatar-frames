@@ -4,162 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Class Organizer avatar frames</title>
+<link rel="stylesheet" href="frames/frame.css">
 <style>
-:root {
-  --bg: #f2f0ec; --fg: #171a1d; --muted: #6d7378; --line: #d9d5cd;
-  --btn: #ffffff; --btnon: #171a1d; --btntext: #ffffff;
-  --name: #1b2126;
+:root{
+  --bg:#f2f0ec; --fg:#171a1d; --muted:#6d7378; --line:#d9d5cd;
+  --btn:#ffffff; --btnon:#171a1d; --btntext:#ffffff; --name:#1b2126;
 }
-body.dark {
-  --bg: #121212; --fg: #eef1f3; --muted: #8d9297; --line: #2a2c2f;
-  --btn: #1c1e21; --btnon: #eef1f3; --btntext: #121212;
-  --name: #e6ebef;
+body.dark{
+  --bg:#121212; --fg:#eef1f3; --muted:#8d9297; --line:#2a2c2f;
+  --btn:#1c1e21; --btnon:#eef1f3; --btntext:#121212; --name:#e6ebef;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: var(--bg); color: var(--fg);
-  font: 400 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh; display: flex; flex-direction: column;
-  transition: background .25s ease, color .25s ease;
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+  display:flex; flex-direction:column;
+  transition:background .25s ease,color .25s ease;
 }
-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 22px clamp(18px, 5vw, 40px) 0;
-}
-.mark { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.mode {
-  border: 1px solid var(--line); background: var(--btn); color: var(--fg);
-  font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
-}
-main {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(20px, 3.4vh, 34px); padding: 26px 18px 40px;
-}
-.stage { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.frame {
-  position: relative;
-  width: clamp(220px, 62vw, 340px); height: clamp(220px, 62vw, 340px);
-}
-.frame .avatar {
-  position: absolute; inset: 12%; border-radius: 50%; overflow: hidden;
-  background: #31465c;
-}
-.frame .avatar .avsvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.layer.front { will-change: transform; }
-.names { text-align: center; }
-.names .name {
-  font-size: 19px; letter-spacing: .16em; text-transform: uppercase; color: var(--name);
-  font-weight: 600;
-}
-.names .role { margin-top: 5px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.switcher { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.sw {
-  border: 1px solid var(--line); background: var(--btn); color: var(--fg);
-  font: inherit; font-size: 14px; padding: 9px 18px; border-radius: 999px; cursor: pointer;
-  transition: background .18s ease, color .18s ease, border-color .18s ease;
-}
-.sw.on { background: var(--btnon); color: var(--btntext); border-color: var(--btnon); }
-.check { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-.t { position: relative; width: 20px; height: 20px; display: inline-block; }
-.t b { position: absolute; inset: 12%; border-radius: 50%; background: #31465c; display: block; }
-.t img { position: absolute; inset: 0; width: 20px; height: 20px; display: block; }
-@keyframes settleUp {
-  0%   { transform: translateY(-9px) scale(1.015); }
-  62%  { transform: translateY(1.5px) scale(.998); }
-  100% { transform: none; }
-}
-@keyframes settleTilt {
-  0%   { transform: translateY(-8px) rotate(-5deg); }
-  60%  { transform: translateY(1px) rotate(1.2deg); }
-  100% { transform: none; }
-}
-@keyframes settleSway {
-  0%   { transform: rotate(-8deg) scale(1.02); }
-  58%  { transform: rotate(2.5deg) scale(.999); }
-  100% { transform: none; }
-}
-body[data-theme="gotham"]   .layer.front { animation: settleUp 900ms cubic-bezier(.2,.8,.2,1) both; }
-body[data-theme="akatsuki"] .layer.front { animation: settleTilt 1050ms cubic-bezier(.2,.8,.2,1) both; }
-body[data-theme="girly"]    .layer.front { animation: settleSway 1200ms cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .layer.front { animation: none !important; } }
-@media (max-width: 520px) {
-  .stage { gap: 18px; }
-  .names .name { font-size: 16px; }
-  .sw { padding: 8px 14px; font-size: 13px; }
+header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,40px) 0}
+.mark{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mode{border:1px solid var(--line);background:var(--btn);color:var(--fg);font:inherit;font-size:13px;
+  padding:7px 14px;border-radius:999px;cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px);
+  padding:26px 18px 56px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:20px}
+.frame-box{width:clamp(230px,64vw,340px);height:clamp(230px,64vw,340px)}
+.frame-box.big{width:512px;height:512px;max-width:100%}
+.names{text-align:center}
+.names .name{font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:var(--name);font-weight:600}
+.names .role{margin-top:5px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px}
+.pill{border:1px solid var(--line);background:var(--btn);color:var(--fg);font:inherit;font-size:14px;
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pill.on{background:var(--btnon);color:var(--btntext);border-color:var(--btnon)}
+.pill.sm{font-size:12.5px;padding:7px 13px;letter-spacing:.02em}
+.ladder{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(14px,4vw,34px);color:var(--muted);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase}
+.ladder figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.6vw,26px);
+  max-width:760px;width:100%;justify-items:center}
+.grid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.grid figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.sect{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2px 0 -4px}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .names .name{font-size:16px}
+  .pill{font-size:13px;padding:8px 13px}
 }
 </style>
 </head>
-<body class="light" data-theme="gotham">
+<body class="light">
 <header>
   <span class="mark">Class Organizer</span>
   <button class="mode" id="mode" aria-pressed="false">Dark</button>
 </header>
 <main>
   <div class="stage">
-    <div class="frame" id="frame">
-      <div class="avatar"><svg class="avsvg" viewBox="0 0 152 152" class="av" aria-hidden="true">
-  <rect width="152" height="152" fill="#31465c" />
-  <circle cx="76" cy="74" r="54" fill="#3d5670" />
-  <path d="M10 152c4-27 25-41 66-41s62 14 66 41z" fill="#25323d" />
-  <path d="M56 115l20 21 20-21-6-7H62z" fill="#ded7c9" />
-  <path d="M64 92h24v20c0 7-24 7-24 0z" fill="#dcab88" />
-  <path d="M76 22c22 0 34 14 34 34 0 24-15 44-34 44s-34-20-34-44c0-20 12-34 34-34z" fill="#f6d8bc" />
-  <ellipse cx="41" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <ellipse cx="111" cy="66" rx="4.5" ry="7" fill="#f0cbab" />
-  <path d="M76 11c24 0 41 17 41 43 0 12-3 23-7 31l-6-35c-8 6-18 8-28 8s-20-2-28-8l-6 35c-4-8-7-19-7-31 0-26 17-43 41-43z" fill="#232b36" />
-  <path d="M76 15c20 0 34 12 37 33-6-11-14-15-20-13-7 3-11 5-17 5s-10-2-17-5c-6-2-14 2-20 13 3-21 17-33 37-33z" fill="#2d3743" />
-  <path d="M52 56c5-3 11-3 15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <path d="M100 56c-5-3-11-3-15 0" stroke="#232b36" stroke-width="2.4" stroke-linecap="round" fill="none" />
-  <ellipse cx="61" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="91" cy="72" rx="8.5" ry="10" fill="#fdfcfa" />
-  <ellipse cx="61.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <ellipse cx="90.5" cy="73" rx="6" ry="8" fill="#2b3f57" />
-  <circle cx="59" cy="69" r="2.1" fill="#ffffff" />
-  <circle cx="88" cy="69" r="2.1" fill="#ffffff" />
-  <path d="M76 82v4" stroke="#dda884" stroke-width="2" stroke-linecap="round" />
-  <path d="M70 92c3 3 9 3 12 0" stroke="#c08063" stroke-width="2.2" stroke-linecap="round" fill="none" />
-</svg></div>
-      <img class="layer back" id="back" src="assets/gotham-back.png" alt="">
-      <img class="layer front" id="front" src="assets/gotham-front.png" alt="">
-    </div>
+    <div class="frame-box"><avatar-frame id="stage" theme="gotham" anim="sheen" size="auto"></avatar-frame></div>
     <div class="names">
-      <div class="name" id="name">Youssef Benali</div>
-      <div class="role" id="role">Class admin</div>
+      <div class="name">Youssef Benali</div>
+      <div class="role">Class admin</div>
     </div>
   </div>
-  <nav class="switcher" id="sw"><button class="sw on" data-theme="gotham">Gotham</button><button class="sw" data-theme="akatsuki">Akatsuki</button><button class="sw" data-theme="girly">Girly</button></nav>
-  <div class="check"><span>at 20px</span><i class="t" data-t="gotham"><b class="tav"></b><img src="assets/gotham-back.png" alt=""><img src="assets/gotham-front.png" alt=""></i><i class="t" data-t="akatsuki"><b class="tav"></b><img src="assets/akatsuki-back.png" alt=""><img src="assets/akatsuki-front.png" alt=""></i><i class="t" data-t="girly"><b class="tav"></b><img src="assets/girly-back.png" alt=""><img src="assets/girly-front.png" alt=""></i></div>
+
+  <div class="row" id="designs"></div>
+  <div class="row" id="motions"></div>
+
+  <div class="ladder" id="ladder">
+    <figure><div style="width:20px;height:20px"><avatar-frame size="20" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>20</figcaption></figure>
+    <figure><div style="width:32px;height:32px"><avatar-frame size="32" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>32</figcaption></figure>
+    <figure><div style="width:64px;height:64px"><avatar-frame size="64" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>64</figcaption></figure>
+    <figure><div style="width:128px;height:128px"><avatar-frame size="128" theme="gotham" anim="sheen"></avatar-frame></div><figcaption>128</figcaption></figure>
+    <figure><button class="pill sm" id="big" aria-pressed="false">512</button><figcaption>stage</figcaption></figure>
+  </div>
+
+  <div class="sect">The ten motions</div>
+  <div class="grid" id="grid"></div>
 </main>
+<script src="frames/themes.js"></script>
+<script src="frames/frame.js"></script>
 <script>
-const T = {
-  gotham:   { name: "Youssef Benali", role: "Class admin" },
-  akatsuki: { name: "Youssef Benali", role: "Class admin" },
-  girly:    { name: "Youssef Benali", role: "Class admin" }
-};
-const body = document.body, back = document.getElementById('back'), front = document.getElementById('front');
-const pre = {};
-Object.keys(T).forEach(k => { ['back','front'].forEach(l => { const i = new Image(); i.src = 'assets/' + k + '-' + l + '.png'; }); });
-function set(theme) {
-  body.dataset.theme = theme;
-  back.src = 'assets/' + theme + '-back.png';
-  front.src = 'assets/' + theme + '-front.png';
-  document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.theme === theme));
-  front.style.animation = 'none';
-  void front.offsetWidth;
-  front.style.animation = '';
+const stage = document.getElementById('stage');
+const designs = document.getElementById('designs');
+const motions = document.getElementById('motions');
+const grid = document.getElementById('grid');
+const ladder = document.getElementById('ladder');
+
+Object.entries(AF_THEMES).forEach(([k, t]) => {
+  const b = document.createElement('button');
+  b.className = 'pill' + (k === stage.getAttribute('theme') ? ' on' : '');
+  b.dataset.theme = k; b.textContent = t.label;
+  designs.appendChild(b);
+});
+Object.entries(AF_ANIMS).forEach(([k, a]) => {
+  const b = document.createElement('button');
+  b.className = 'pill sm' + (k === stage.getAttribute('anim') ? ' on' : '');
+  b.dataset.anim = k; b.textContent = a.label;
+  motions.appendChild(b);
+});
+
+function sync() {
+  const th = stage.getAttribute('theme'), an = stage.getAttribute('anim');
+  document.querySelectorAll('#designs .pill').forEach(b => b.classList.toggle('on', b.dataset.theme === th));
+  document.querySelectorAll('#motions .pill').forEach(b => b.classList.toggle('on', b.dataset.anim === an));
+  ladder.querySelectorAll('avatar-frame').forEach(f => { f.setAttribute('theme', th); f.setAttribute('anim', an); });
+  grid.innerHTML = '';
+  Object.entries(AF_ANIMS).forEach(([k, a]) => {
+    const fig = document.createElement('figure');
+    const box = document.createElement('div');
+    box.style.width = 'clamp(56px, 15vw, 96px)';
+    box.style.height = 'clamp(56px, 15vw, 96px)';
+    const el = document.createElement('avatar-frame');
+    el.setAttribute('theme', th); el.setAttribute('anim', k); el.setAttribute('size', 'auto');
+    box.appendChild(el);
+    const cap = document.createElement('figcaption');
+    cap.textContent = a.label;
+    fig.appendChild(box); fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
 }
-document.getElementById('sw').addEventListener('click', e => {
-  const b = e.target.closest('.sw'); if (b) set(b.dataset.theme);
+
+designs.addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  stage.setAttribute('theme', b.dataset.theme);
+  stage.setAttribute('anim', AF_THEMES[b.dataset.theme].anim || 'sheen');
+  sync();
+});
+motions.addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  stage.setAttribute('anim', b.dataset.anim);
+  sync();
+});
+document.getElementById('big').addEventListener('click', e => {
+  const box = document.querySelector('.frame-box');
+  const on = box.classList.toggle('big');
+  e.currentTarget.classList.toggle('on', on);
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+  box.style.height = on ? 'min(512px, 100vw)' : '';
+  document.getElementById('stage').setAttribute('size', 'auto');
 });
 document.getElementById('mode').addEventListener('click', e => {
-  const dark = !body.classList.contains('dark');
-  body.classList.toggle('dark', dark);
+  const dark = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', dark);
   e.currentTarget.textContent = dark ? 'Light' : 'Dark';
   e.currentTarget.setAttribute('aria-pressed', String(dark));
 });
+sync();
 </script>
 </body>
 </html>

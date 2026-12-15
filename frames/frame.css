@@ -1,0 +1,221 @@
+/* ==========================================================================
+   avatar-frame  -  one 512px PNG (or two layers) + a looping motion spec
+   Attach a motion with one attribute:  <avatar-frame anim="sheen">
+   Everything below animates transform / opacity only.
+   ========================================================================== */
+
+.af {
+  position: relative;
+  width: var(--s, 320px);
+  height: var(--s, 320px);
+  isolation: isolate;
+  overflow: hidden;
+  --art: none;
+}
+.af * { box-sizing: border-box; }
+
+.af-av {
+  position: absolute; inset: 12%;
+  border-radius: 50%; overflow: hidden;
+  background: #31465c;
+  z-index: 0;
+}
+.af-av svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.af-l {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block;
+  z-index: 2;
+}
+.af-back { z-index: 1; }
+.af-ghost {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  z-index: 3; pointer-events: none;
+}
+
+.af-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.af-p { position: absolute; inset: 0; pointer-events: none; }
+.af-p > b { position: absolute; inset: 0; display: block; }
+
+/* a part that carries the artwork's own alpha as a mask: the moving light
+   only ever lands on the frame, never on empty space */
+.af-p.m {
+  -webkit-mask-image: var(--art);
+  mask-image: var(--art);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.af-p i, .af-p b, .af-l, .af-ghost {
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+/* ---- part: travelling sheen (masked) ---- */
+.p-sweep > i {
+  position: absolute; inset: -25%;
+  background: linear-gradient(102deg,
+      rgba(255,255,255,0) 38%,
+      rgba(255,255,255,.42) 48%,
+      rgba(255,255,255,.78) 52%,
+      rgba(255,255,255,.30) 57%,
+      rgba(255,255,255,0) 68%);
+  animation-name: afSweep;
+}
+
+/* ---- part: soft glow ---- */
+.p-glow > i {
+  position: absolute; width: 46%; height: 40%;
+  background: radial-gradient(closest-side, rgba(255,244,214,.85), rgba(255,214,140,.34) 55%, rgba(255,214,140,0) 100%);
+  animation-name: afGlow;
+}
+.p-glow.tl > i { left: 8%;  top: 6%;  }
+.p-glow.tr > i { right: 8%; top: 6%;  }
+.p-glow.tc > i { left: 27%; top: 2%;  }
+.p-glow.bc > i { left: 27%; bottom: 2%; }
+
+/* ---- part: orbit (masked) - a dot or a wedge riding the frame ---- */
+.p-spin > b { animation-name: afSpin; }
+.p-spin i {
+  position: absolute; left: 50%; top: 3.5%;
+  width: 9%; height: 9%; margin-left: -4.5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 100%);
+  animation: none;
+}
+.p-spin.w i {
+  top: 0; left: 0; width: 100%; height: 100%; margin: 0; border-radius: 0;
+  background: conic-gradient(from 0deg,
+      rgba(255,255,255,0) 0deg,
+      rgba(255,255,255,.5) 30deg,
+      rgba(255,255,255,0) 74deg,
+      rgba(255,255,255,0) 360deg);
+}
+
+/* ---- part: dust motes ---- */
+.p-dots > i {
+  position: absolute;
+  width: 3.2%; height: 3.2%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf4, rgba(255,246,220,.5) 60%, rgba(255,246,220,0) 100%);
+  animation-name: afRise;
+}
+
+/* ---- part: ring pulse (masked) ---- */
+.p-ring > i {
+  position: absolute; inset: 4%;
+  border-radius: 50%;
+  border: calc(var(--s, 320px) * .016) solid rgba(255,255,255,.6);
+  animation-name: afRing;
+}
+
+/* ---- part: directional streaks (masked) ---- */
+.p-streak > i {
+  position: absolute; left: -30%; width: 170%; height: 2.2%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.8) 45%, rgba(255,255,255,0));
+  animation-name: afStreak;
+}
+
+/* ---- part: thread / line ---- */
+.p-line > i {
+  position: absolute; left: 50%; top: 0; width: 1.6%; height: 44%;
+  margin-left: -.8%;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.75));
+  animation-name: afLine;
+}
+
+/* ---- part: small drop ---- */
+.p-drop > i {
+  position: absolute; left: 50%; top: 26%;
+  width: 5%; height: 5%; margin-left: -2.5%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf6, rgba(255,255,255,.35) 60%, rgba(255,255,255,0));
+  animation-name: afDrop;
+}
+
+/* ---- layer motions ---- */
+.l-rot   { animation-name: afRot;   }
+.l-drift { animation-name: afDrift; }
+.l-flut  { animation-name: afFlut;  }
+.l-breath{ animation-name: afBreath;}
+.l-pulse { animation-name: afPulse; }
+.l-turn  { animation-name: afTurn;  }
+.l-tilt  { animation-name: afTilt;  }
+.l-flick { animation-name: afFlick; }
+
+/* ==========================================================================
+   keyframes - transform and opacity only
+   ========================================================================== */
+@keyframes afSweep  { 0% { transform: translate3d(-125%,0,0) } 100% { transform: translate3d(125%,0,0) } }
+@keyframes afGlow   { 0%,100% { opacity:.18; transform: scale(.88) } 50% { opacity:.9; transform: scale(1.1) } }
+@keyframes afSpin   { to { transform: rotate(360deg) } }
+@keyframes afRise   { 0% { opacity:0; transform: translate3d(0,22px,0) } 30% { opacity:.95 }
+                      100% { opacity:0; transform: translate3d(7px,-30px,0) } }
+@keyframes afRing   { 0%,100% { opacity:.4; transform: scale(1) } 50% { opacity:1; transform: scale(1.06) } }
+@keyframes afStreak { 0% { transform: translate3d(-55%,0,0); opacity:0 } 20% { opacity:.85 }
+                      80% { opacity:.85 } 100% { transform: translate3d(55%,0,0); opacity:0 } }
+@keyframes afLine   { 0%,100% { transform: scaleY(.97) } 50% { transform: scaleY(1.05) } }
+@keyframes afDrop   { 0%,100% { transform: translate3d(0,-6px,0) } 50% { transform: translate3d(0,12px,0) } }
+@keyframes afRot    { 0%,100% { transform: rotate(-1.1deg) } 50% { transform: rotate(1.1deg) } }
+@keyframes afDrift  { 0%,100% { transform: translate3d(-3px,2px,0) rotate(-1.3deg) scale(1.008) }
+                      50% { transform: translate3d(3px,-2px,0) rotate(1.3deg) scale(.997) } }
+@keyframes afFlut   { 0%,100% { transform: rotate(-.55deg) } 50% { transform: rotate(.55deg) } }
+@keyframes afBreath { 0%,100% { transform: scale(1) } 50% { transform: scale(1.018) } }
+@keyframes afPulse  { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+@keyframes afFlick  { 0%,100% { opacity:.3; transform: scale(.994) } 38% { opacity:.78; transform: scale(1.005) }
+                      72% { opacity:.46; transform: scale(1) } }
+@keyframes afTurn   { to { transform: rotate(360deg) } }
+@keyframes afTilt   { 0%,100% { transform: rotate(-.5deg) translateY(0) } 50% { transform: rotate(.5deg) translateY(-2px) } }
+
+/* ==========================================================================
+   the ten motion specs - attach by name, nothing else to change
+   ========================================================================== */
+.af[data-anim="sheen"]      .p-sweep > i   { animation-duration: 4.6s; }
+.af[data-anim="sheen"]      .p-glow  > i   { animation-duration: 3.4s; animation-delay: -1.1s; }
+.af[data-anim="sheen"]      .af-front      { animation-duration: 6.2s; }
+
+.af[data-anim="drift"]      .af-front      { animation-duration: 5.4s; }
+.af[data-anim="drift"]      .af-back       { animation-duration: 6.6s; animation-name: afBreath; }
+.af[data-anim="drift"]      .p-sweep > i   { animation-duration: 7.2s; animation-delay: -2.2s; }
+
+.af[data-anim="glint"]      .p-spin > b    { animation-duration: 5.2s; }
+.af[data-anim="glint"]      .af-front      { animation-duration: 4.2s; }
+.af[data-anim="glint"]      .p-glow  > i   { animation-duration: 3.8s; animation-delay: -.9s; }
+
+.af[data-anim="dust"]       .p-dots > i    { animation-duration: 5.6s; }
+.af[data-anim="dust"]       .af-front      { animation-duration: 3.8s; }
+.af[data-anim="dust"]       .p-sweep > i   { animation-duration: 4.9s; animation-delay: -1.6s; }
+
+.af[data-anim="turn"]       .af-back       { animation-duration: 6.4s; }
+.af[data-anim="turn"]       .p-sweep > i   { animation-duration: 4.4s; }
+.af[data-anim="turn"]       .p-spin > b    { animation-duration: 3.6s; animation-direction: reverse; }
+
+.af[data-anim="descend"]    .p-drop > i    { animation-duration: 5s; }
+.af[data-anim="descend"]    .p-line > i    { animation-duration: 3.6s; animation-delay: -.4s; }
+.af[data-anim="descend"]    .p-sweep > i   { animation-duration: 4.6s; animation-delay: -2.4s; }
+
+.af[data-anim="flicker"]    .af-ghost      { animation-duration: 3.2s; }
+.af[data-anim="flicker"]    .p-glow  > i   { animation-duration: 5.4s; }
+.af[data-anim="flicker"]    .af-front      { animation-duration: 4.1s; animation-name: afPulse; }
+
+.af[data-anim="speedlines"] .p-streak > i  { animation-duration: 4.2s; }
+.af[data-anim="speedlines"] .af-front      { animation-duration: 3.6s; }
+.af[data-anim="speedlines"] .p-glow  > i   { animation-duration: 5.8s; animation-delay: -2s; }
+
+.af[data-anim="iris"]       .p-ring > i    { animation-duration: 5s; }
+.af[data-anim="iris"]       .p-spin > b    { animation-duration: 4.2s; }
+.af[data-anim="iris"]       .p-sweep > i   { animation-duration: 3.4s; animation-delay: -1.3s; }
+
+.af[data-anim="runes"]      .p-spin > b    { animation-duration: 6s; }
+.af[data-anim="runes"]      .p-ring > i    { animation-duration: 4.4s; animation-delay: -1.8s; }
+.af[data-anim="runes"]      .p-glow  > i   { animation-duration: 5.2s; animation-delay: -.6s; }
+
+/* ==========================================================================
+   still fallback
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .af-fx, .af-ghost { display: none !important; }
+  .af-l, .af-p i, .af-p b { animation: none !important; }
+}
