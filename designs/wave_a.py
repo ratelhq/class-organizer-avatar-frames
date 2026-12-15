@@ -1,12 +1,14 @@
-"""Wave A designs: Gotham, Akatsuki, Girly, Lofi Girl, Halloween, Spider.
+"""Wave A: Gotham, Akatsuki, Girly, Lofi Girl, Halloween, Spider.
 
-Each function returns {"back": svg, "front": svg} and optionally "mid",
-a layer that carries its own motion. Every element is drawn inside the
-512 canvas; the decoration lives in the margin band outside the avatar
-disc (radius 225) and overlaps the rim where the object rests on it.
+Face geometry the whole wave respects, in canvas units:
+  crown 64, brow 197, eyes 213-240, mouth 303, chin 327,
+  neck 327-362, shoulder line 365, chest 370-470, disc bottom 481.
+Nothing crosses y 300-330 in the middle third of the canvas: the mouth and
+chin stay clear. Objects sit at the shoulder line and below, or above the brow.
 """
 from base import *
 import assets4
+import math
 
 
 def lofi():
@@ -14,210 +16,268 @@ def lofi():
     return {k: scale_about_center(r[k], 1.2) for k in r}
 
 
+# --------------------------------------------------------------------- gotham
 def gotham():
     b = head(palette())
-    # searchlight sweeping the margin behind the head
-    b += ("<path d='M40 500 L150 470 L300 40 L120 30 Z' fill='#6f7a86' opacity='.30' filter='url(#b16)'/>")
-    b += ("<path d='M70 492 L160 468 L286 56 L150 44 Z' fill='#e8eef4' opacity='.22' filter='url(#b10)'/>")
+    # a searchlight sweeping the margin behind the frame, never the face
+    b += ("<path d='M34 492 L150 462 L300 44 L118 34 Z' fill='#8b97a4' opacity='.26' filter='url(#b16)'/>")
+    b += ("<path d='M66 486 L160 460 L288 58 L146 46 Z' fill='#eef3f8' opacity='.20' filter='url(#b10)'/>")
     b += "</svg>"
 
     d = palette()
     f2 = head(d)
-    # parapet lip with a moulded edge
-    lip = "M44 392 L468 392 L468 404 L456 410 L456 418 L44 418 L44 410 L32 404 L32 392 Z"
-    f2 += piece(lip, 'stone', shadow=10, occ=.5, hi=.6, sw=7)
-    f2 += "<path d='M44 396 L468 396' stroke='#ffffff' stroke-width='2' opacity='.35'/>"
-    f2 += "<path d='M44 414 L468 414' stroke='#2f2c28' stroke-width='2.4' opacity='.45'/>"
-    # cornice block with a shadow under it
-    cor = "M28 418 L484 418 L484 470 Q256 486 28 470 Z"
-    f2 += shade(cor, op=.45, blur='b16', dy=14)
-    f2 += piece(cor, 'stone', shadow=0, occ=0, hi=.5, sw=9)
-    # joints in the stone
-    for x in (110, 200, 310, 400):
-        f2 += f"<path d='M{x} 419 L{x} 468' stroke='#2f2c28' stroke-width='2.4' opacity='.5'/>"
-        f2 += f"<path d='M{x+2} 419 L{x+2} 468' stroke='#c9c2b4' stroke-width='1.4' opacity='.25'/>"
-    # gargoyle in the bottom left corner, sitting on the cornice
-    gx, gy = 104, 394
-    g = (f"M{gx-46} {gy} C{gx-52} {gy-40} {gx-26} {gy-64} {gx-4} {gy-62} "
-         f"C{gx+20} {gy-60} {gx+34} {gy-38} {gx+32} {gy-12} L{gx+42} {gy} Z")
-    f2 += piece(g, 'stone', shadow=6, occ=.5, hi=.45, sw=5)
-    f2 += f"<path d='M{f(gx-18)} {f(gy-42)} L{f(gx-10)} {f(gy-34)}' stroke='#2f2c28' stroke-width='2.4' opacity='.6'/>"
-    f2 += f"<path d='M{f(gx-2)} {f(gy-45)} L{f(gx+3)} {f(gy-36)}' stroke='#2f2c28' stroke-width='2.4' opacity='.6'/>"
-    f2 += f"<path d='M{f(gx-26)} {f(gy-8)} C{f(gx-40)} {f(gy-22)} {f(gx-44)} {f(gy-40)} {f(gx-36)} {f(gy-46)}' fill='none' stroke='#3b3833' stroke-width='4' opacity='.7'/>"
-    # wet sheen on the parapet
-    f2 += "<path d='M60 400 L452 400' stroke='#e9e4d8' stroke-width='3' opacity='.35' filter='url(#b3)'/>"
+    # parapet: the whole slab sits below the shoulder line
+    slab = "M22 470 C22 434 34 414 62 408 L450 408 C478 414 490 434 490 470 Z"
+    f2 += shade(slab, op=.30, blur='b6', dy=5)
+    f2 += piece(slab, 'stone', shadow=0, occ=0, hi=.45, sw=10)
+    # moulded lip along the top edge, one continuous run of stone
+    lip = "M40 404 L472 404 L472 416 L462 422 L462 428 L50 428 L50 422 L40 416 Z"
+    f2 += piece(lip, 'stone', shadow=0, occ=0, hi=.6, sw=7)
+    f2 += "<path d='M44 408 L468 408' stroke='#cfc9bc' stroke-width='2.4' opacity='.45'/>"
+    f2 += "<path d='M48 426 L464 426' stroke='#26241f' stroke-width='3' opacity='.5'/>"
+    # stone courses and joints
+    for x in (108, 196, 316, 404):
+        f2 += f"<path d='M{x} 412 L{x} 468' stroke='#26241f' stroke-width='2.6' opacity='.45'/>"
+        f2 += f"<path d='M{x+3} 412 L{x+3} 468' stroke='#d6d0c2' stroke-width='1.4' opacity='.22'/>"
+    f2 += "<path d='M26 448 L486 448' stroke='#26241f' stroke-width='2' opacity='.28'/>"
+    f2 += "<path d='M26 450 L486 450' stroke='#d6d0c2' stroke-width='1.2' opacity='.18'/>"
+    # wet sheen where the parapet catches the light
+    f2 += "<path d='M60 414 L440 414' stroke='#f4f1e8' stroke-width='3' opacity='.30' filter='url(#b3)'/>"
+    # the gargoyle, carved in relief on the parapet at the left corner
+    gx, gy = 104, 406
+    body = (f"M{gx-40} {gy} C{gx-44} {gy-34} {gx-30} {gy-56} {gx-6} {gy-58} "
+            f"C{gx+14} {gy-59} {gx+28} {gy-44} {gx+30} {gy-24} L{gx+34} {gy} Z")
+    f2 += shade(body, op=.5, blur='b6', dy=5)
+    f2 += piece(body, 'stone', shadow=0, occ=0, hi=.5, sw=6)
+    # wings folded against the back
+    f2 += (f"<path d='M{gx+6} {gy-50} C{gx+24} {gy-52} {gx+34} {gy-38} {gx+32} {gy-16} "
+           f"C{gx+24} {gy-28} {gx+14} {gy-38} {gx+6} {gy-50} Z' fill='#4b473f' opacity='.55'/>")
+    f2 += (f"<path d='M{gx+8} {gy-48} C{gx+22} {gy-48} {gx+30} {gy-36} {gx+29} {gy-20}' fill='none' "
+           f"stroke='#8f8a7d' stroke-width='1.6' opacity='.5'/>")
+    # head, brow, snout, eyes
+    f2 += f"<path d='M{gx-22} {gy-54} C{gx-26} {gy-70} {gx-8} {gy-78} {gx+2} {gy-72} C{gx+12} {gy-66} {gx+10} {gy-54} {gx+4} {gy-50} Z' fill='url(#stone)'/>"
+    f2 += f"<path d='M{gx-22} {gy-58} C{gx-30} {gy-62} {gx-34} {gy-54} {gx-26} {gy-50}' fill='none' stroke='#4b473f' stroke-width='3' stroke-linecap='round'/>"
+    f2 += f"<path d='M{gx-14} {gy-62} L{gx-6} {gy-60} M{gx-1} {gy-61} L{gx+6} {gy-62}' stroke='#2a2822' stroke-width='2.2' stroke-linecap='round' opacity='.8'/>"
+    f2 += f"<path d='M{gx-16} {gy-56} C{gx-10} {gy-52} {gx-2} {gy-52} {gx+2} {gy-56}' fill='none' stroke='#2a2822' stroke-width='1.8' opacity='.55'/>"
+    # grain over the whole parapet
+    f2 += (f"<g clip-path='url(#slabclip)'><rect x='20' y='400' width='472' height='72' "
+           f"fill='#000' opacity='.001'/></g>")
+    f2 += "<defs><clipPath id='slabclip'><path d='" + slab + "'/></clipPath></defs>"
+    f2 += (f"<g clip-path='url(#slabclip)' filter='url(#gGrain)' opacity='.5'>"
+           f"<rect x='20' y='400' width='472' height='72' fill='#7d786e'/></g>")
     f2 += "</svg>"
     return dict(back=b, front=f2)
 
+
+# ------------------------------------------------------------------- akatsuki
 def akatsuki():
     b = head(palette())
     b += "</svg>"
     d = palette()
     f2 = head(d)
-    # the cloak: shoulders and a high collar wrapping the neck
-    cloak = ("M26 470 C30 418 52 372 96 344 C126 326 148 322 164 320 "
-             "L184 312 C188 306 196 306 200 312 L206 350 C238 360 274 360 306 350 "
-             "L312 312 C316 306 324 306 328 312 L348 320 C364 322 386 326 416 344 "
-             "C460 372 482 418 486 470 Z")
-    f2 += shade(cloak, op=.45, blur='b16', dy=14)
-    f2 += piece(cloak, 'clothR', shadow=0, occ=0, hi=.4, sw=10)
-    # white trim along the neckline
-    f2 += ("<path d='M184 312 C188 306 196 306 200 312 L206 350 C238 360 274 360 306 350 "
-           "L312 312 C316 306 324 306 328 312' fill='none' stroke='#eef1f4' stroke-width='13' "
-           "stroke-linejoin='round' stroke-linecap='round'/>")
-    f2 += ("<path d='M184 308 C188 302 196 302 200 308 L206 346 C238 356 274 356 306 346 "
-           "L312 308 C316 302 324 302 328 308' fill='none' stroke='#ffffff' stroke-width='3.4' "
-           "opacity='.55' stroke-linejoin='round'/>")
-    # folds where the cloth gathers
-    for (x0, y0, x1, y1, x2, y2) in ((70, 452, 96, 402, 120, 372), (92, 466, 116, 420, 140, 392),
-                                     (442, 452, 416, 402, 392, 372), (420, 466, 396, 420, 372, 392)):
-        f2 += f"<path d='M{x0} {y0} C{x1} {y1} {x1} {y1} {x2} {y2}' fill='none' stroke='#4d1210' stroke-width='3' opacity='.45'/>"
-        f2 += f"<path d='M{x0+5} {y0} C{x1+5} {y1} {x1+5} {y1} {x2+5} {y2}' fill='none' stroke='#e0705f' stroke-width='1.6' opacity='.3'/>"
-    # red cloud pattern on the cloth
-    for (cx, cy, s) in ((92, 420, 1.0), (150, 396, .8), (420, 420, 1.0), (362, 396, .8), (256, 462, 1.1)):
-        cl = (f"M{f(cx-16*s)} {f(cy)} C{f(cx-16*s)} {f(cy-11*s)} {f(cx-4*s)} {f(cy-12*s)} {f(cx-2*s)} {f(cy-4*s)} "
-              f"C{f(cx+6*s)} {f(cy-10*s)} {f(cx+16*s)} {f(cy-2*s)} {f(cx+12*s)} {f(cy+6*s)} "
-              f"C{f(cx+4*s)} {f(cy+11*s)} {f(cx-10*s)} {f(cy+10*s)} {f(cx-16*s)} {f(cy)} Z")
-        f2 += f"<path d='{cl}' fill='#e2a49b' opacity='.55'/>"
-        f2 += f"<path d='{cl}' fill='none' stroke='#5e1613' stroke-width='1.6' opacity='.45'/>"
+    # the cloak: neckline on the collarbone, well under the chin
+    cloak = ("M18 476 C20 440 40 412 84 396 C118 384 150 380 178 378 "
+             "L196 372 C202 366 212 366 218 372 L222 380 C240 386 272 386 290 380 "
+             "L294 372 C300 366 310 366 316 372 L334 378 C362 380 394 384 428 396 "
+             "C472 412 492 440 494 476 Z")
+    f2 += shade(cloak, op=.32, blur='b6', dy=5)
+    f2 += piece(cloak, 'clothR', shadow=0, occ=0, hi=.42, sw=11)
+    # weave: fine ribs across the whole cloth, clipped to it
+    f2 += "<defs><clipPath id='akclip'><path d='" + cloak + "'/></clipPath></defs>"
+    f2 += ("<g clip-path='url(#akclip)' opacity='.16'>"
+           + "".join(f"<path d='M{x} 360 L{x-10} 480' stroke='#5e1613' stroke-width='1.6'/>"
+                     for x in range(24, 500, 7))
+           + "".join(f"<path d='M{x+2} 360 L{x-8} 480' stroke='#e88d7f' stroke-width='1'/>"
+                     for x in range(24, 500, 14))
+           + "</g>")
+    # the collar: a standing band, white trim on its edge
+    collar = ("M166 396 C158 352 170 322 194 312 L228 330 C208 344 200 366 202 392 Z")
+    collar2 = ("M346 396 C354 352 342 322 318 312 L284 330 C304 344 312 366 310 392 Z")
+    f2 += piece(collar, 'clothR', shadow=0, occ=0, hi=.5, sw=6)
+    f2 += piece(collar2, 'clothR', shadow=0, occ=0, hi=.5, sw=6)
+    # white trim up the standing collar, its own light and shadow
+    f2 += "<path d='M166 396 C158 352 170 322 194 312' fill='none' stroke='#eef1f4' stroke-width='10' stroke-linecap='round'/>"
+    f2 += "<path d='M346 396 C354 352 342 322 318 312' fill='none' stroke='#eef1f4' stroke-width='10' stroke-linecap='round'/>"
+    f2 += "<path d='M163 394 C156 352 168 324 192 314' fill='none' stroke='#ffffff' stroke-width='2.6' opacity='.75' stroke-linecap='round'/>"
+    f2 += "<path d='M349 394 C356 352 344 324 320 314' fill='none' stroke='#ffffff' stroke-width='2.6' opacity='.75' stroke-linecap='round'/>"
+    f2 += "<path d='M206 392 C200 366 208 344 226 332' fill='none' stroke='#8d2a24' stroke-width='2.4' opacity='.55'/>"
+    f2 += "<path d='M306 392 C312 366 304 344 286 332' fill='none' stroke='#8d2a24' stroke-width='2.4' opacity='.55'/>"
+    # folds gathering at the shoulders
+    for (x0, y0, x1, y1, x2, y2) in ((62, 470, 88, 430, 116, 406), (88, 474, 112, 438, 140, 414),
+                                     (450, 470, 424, 430, 396, 406), (424, 474, 400, 438, 372, 414)):
+        f2 += f"<path d='M{x0} {y0} C{x1} {y1} {x1} {y1} {x2} {y2}' fill='none' stroke='#4d1210' stroke-width='4' opacity='.5'/>"
+        f2 += f"<path d='M{x0+6} {y0} C{x1+6} {y1} {x1+6} {y1} {x2+6} {y2}' fill='none' stroke='#ef8b7a' stroke-width='1.8' opacity='.35'/>"
+    # cloud pattern: raised on the cloth, its own light and shadow
+    for (cx, cy, s) in ((92, 440, 1.05), (156, 412, .82), (420, 440, 1.05), (356, 412, .82), (256, 452, 1.0)):
+        cl = (f"M{f(cx-17*s)} {f(cy)} C{f(cx-17*s)} {f(cy-12*s)} {f(cx-4*s)} {f(cy-13*s)} {f(cx-2*s)} {f(cy-4*s)} "
+              f"C{f(cx+7*s)} {f(cy-11*s)} {f(cx+17*s)} {f(cy-2*s)} {f(cx+13*s)} {f(cy+7*s)} "
+              f"C{f(cx+4*s)} {f(cy+12*s)} {f(cx-11*s)} {f(cy+11*s)} {f(cx-17*s)} {f(cy)} Z")
+        f2 += f"<g clip-path='url(#akclip)'><path d='{cl}' fill='#3f0d0c' opacity='.45' transform='translate(1.5,2.5)'/></g>"
+        f2 += f"<path d='{cl}' fill='#f0ddd8' opacity='.85'/>"
+        f2 += f"<path d='{cl}' fill='none' stroke='#7d1f1a' stroke-width='1.6' opacity='.55'/>"
+        f2 += (f"<path d='M{f(cx-12*s)} {f(cy-5*s)} C{f(cx-8*s)} {f(cy-10*s)} {f(cx-1*s)} {f(cy-10*s)} "
+               f"{f(cx+2*s)} {f(cy-5*s)}' fill='none' stroke='#ffffff' stroke-width='1.5' opacity='.35'/>")
     f2 += "</svg>"
     return dict(back=b, front=f2)
 
+
+# ---------------------------------------------------------------------- girly
 def girly():
     b = head(palette())
     b += "</svg>"
     d = palette()
     f2 = head(d)
-    # pearls resting on the shoulders, bottom arc
-    n = 17
+    # pearls following the collarbone, inside the disc
+    n = 15
     for i in range(n):
         t = i / (n - 1)
-        a = 40 + t * 100
-        rr = 216 + 5 * math.sin(math.pi * t)
+        a = 52 + t * 76
+        rr = 124
         x, y = pol(a, rr)
-        s = 14.5 + 6.0 * math.sin(math.pi * t) ** .8
-        f2 += (f"<g filter='url(#b6)' opacity='.42'><circle cx='{f(x+1)}' cy='{f(y+7)}' r='{f(s)}' fill='#000'/></g>")
+        s = 12.0 + 4.5 * math.sin(math.pi * t) ** .7
+        f2 += (f"<g filter='url(#b3)' opacity='.40'><circle cx='{f(x+1.5)}' cy='{f(y+4)}' r='{f(s*.94)}' fill='#2a1d14'/></g>")
         f2 += f"<circle cx='{f(x)}' cy='{f(y)}' r='{f(s)}' fill='url(#pearl)'/>"
-        f2 += (f"<path d='M{f(x-s*.6)} {f(y-s*.35)} A{f(s)} {f(s)} 0 0 1 {f(x+s*.1)} {f(y-s*.9)}' fill='none' "
-               f"stroke='#ffffff' stroke-width='{f(s*.28)}' opacity='.8'/>")
-        f2 += f"<circle cx='{f(x-s*.3)}' cy='{f(y-s*.36)}' r='{f(s*.12)}' fill='#ffffff' opacity='.9'/>"
-    # silk bow at the crown
+        f2 += (f"<circle cx='{f(x)}' cy='{f(y)}' r='{f(s*.92)}' fill='none' stroke='#8c745c' "
+               f"stroke-width='1.1' opacity='.35'/>")
+        f2 += (f"<path d='M{f(x-s*.62)} {f(y-s*.34)} A{f(s*.95)} {f(s*.95)} 0 0 1 {f(x+s*.06)} {f(y-s*.92)}' "
+               f"fill='none' stroke='#ffffff' stroke-width='{f(s*.30)}' opacity='.85' stroke-linecap='round'/>")
+        f2 += f"<circle cx='{f(x-s*.32)}' cy='{f(y-s*.40)}' r='{f(s*.13)}' fill='#ffffff' opacity='.95'/>"
+        f2 += f"<circle cx='{f(x+s*.30)}' cy='{f(y+s*.42)}' r='{f(s*.34)}' fill='#7a6146' opacity='.18'/>"
+    # the thread between the pearls
+    f2 += ("<path d='M" + " ".join(f"L{f(pol(52 + (i/(n-1))*76, 124)[0])} {f(pol(52 + (i/(n-1))*76, 124)[1])}"
+           for i in range(n)) + "' fill='none' stroke='#c9b08e' stroke-width='1.6' opacity='.55'/>")
+    # silk bow at the crown, above the brow
     bx, by = 256, 74
-    f2 += (f"<g filter='url(#b6)' opacity='.4'><ellipse cx='{bx+2}' cy='{by+10}' rx='66' ry='30' fill='#000'/></g>")
+    f2 += (f"<g filter='url(#b3)' opacity='.35'><ellipse cx='{bx+2}' cy='{by+12}' rx='60' ry='24' fill='#000'/></g>")
     lw = f"M{bx-8} {by} C{bx-42} {by-32} {bx-78} {by-8} {bx-56} {by+18} C{bx-38} {by+34} {bx-16} {by+14} {bx-8} {by} Z"
     rw = f"M{bx+8} {by} C{bx+42} {by-32} {bx+78} {by-8} {bx+56} {by+18} C{bx+38} {by+34} {bx+16} {by+14} {bx+8} {by} Z"
-    f2 += piece(lw, 'silk', shadow=6, occ=.45, hi=.6, sw=7)
-    f2 += piece(rw, 'silk', shadow=6, occ=.45, hi=.6, sw=7)
+    f2 += piece(lw, 'silk', shadow=0, occ=0, hi=.65, sw=7)
+    f2 += piece(rw, 'silk', shadow=0, occ=0, hi=.65, sw=7)
+    # the fold where each loop turns back on itself
+    f2 += f"<path d='M{bx-14} {by-2} C{bx-30} {by-6} {bx-44} {by+2} {bx-50} {by+10}' fill='none' stroke='#9d5257' stroke-width='3' opacity='.45'/>"
+    f2 += f"<path d='M{bx+14} {by-2} C{bx+30} {by-6} {bx+44} {by+2} {bx+50} {by+10}' fill='none' stroke='#9d5257' stroke-width='3' opacity='.45'/>"
     f2 += (f"<path d='M{bx-16} {by+6} C{bx-24} {by+38} {bx-32} {by+56} {bx-36} {by+70}' fill='none' "
            f"stroke='#d99a95' stroke-width='11' stroke-linecap='round'/>")
     f2 += (f"<path d='M{bx+14} {by+8} C{bx+22} {by+36} {bx+30} {by+50} {bx+34} {by+62}' fill='none' "
            f"stroke='#d99a95' stroke-width='10' stroke-linecap='round'/>")
     f2 += f"<ellipse cx='{bx}' cy='{by+2}' rx='17' ry='14' fill='url(#silk)'/>"
     f2 += f"<path d='M{bx-12} {by-4} C{bx-5} {by-11} {bx+5} {by-11} {bx+12} {by-4}' fill='none' stroke='#fff6f2' stroke-width='3' opacity='.85'/>"
-    # loose strands catching light
-    for (x0, y0, x1, y1, x2, y2) in ((188, 96, 176, 130, 182, 168), (324, 92, 338, 128, 332, 170)):
+    f2 += f"<path d='M{bx-10} {by+9} C{bx-4} {by+13} {bx+4} {by+13} {bx+10} {by+9}' fill='none' stroke='#8a444c' stroke-width='2.6' opacity='.4'/>"
+    # loose strands at the sides of the hair
+    for (x0, y0, x1, y1, x2, y2) in ((186, 104, 174, 138, 180, 176), (326, 100, 340, 134, 334, 174)):
         f2 += f"<path d='M{x0} {y0} C{x1} {y1} {x1} {y1} {x2} {y2}' fill='none' stroke='#2a3038' stroke-width='2.6' opacity='.55'/>"
         f2 += f"<path d='M{x0-2} {y0} C{x1-2} {y1} {x1-2} {y1} {x2-2} {y2}' fill='none' stroke='#9fb0c0' stroke-width='1.2' opacity='.5'/>"
     f2 += "</svg>"
     return dict(back=b, front=f2)
 
+
+# ------------------------------------------------------------------ halloween
 def halloween():
     b = head(palette())
-    b += "<ellipse cx='256' cy='430' rx='210' ry='150' fill='url(#amber)' opacity='.18' filter='url(#b16)'/>"
     b += "</svg>"
     d = palette()
     f2 = head(d)
-    # pumpkin body sitting at the bottom edge
-    body = ("M138 470 C124 430 132 392 168 378 C200 366 312 366 344 378 "
-            "C380 392 388 430 374 470 Z")
-    f2 += shade(body, op=.5, blur='b16', dy=12)
-    f2 += piece(body, 'pumpkin', shadow=0, occ=0, hi=.4, sw=10)
-    for x in (200, 256, 312):
-        f2 += (f"<path d='M{x} 372 C{x-12} 402 {x-12} 440 {x-4} 470' fill='none' stroke='#7a3610' "
-               f"stroke-width='4' opacity='.35'/>")
-        f2 += (f"<path d='M{x+6} 372 C{x-6} 402 {x-6} 440 {x+2} 470' fill='none' stroke='#ffb060' "
-               f"stroke-width='2.4' opacity='.3'/>")
-    # carved face, lit from inside
-    f2 += "<path d='M206 402 L232 396 L222 418 Z' fill='#3a1a06'/>"
-    f2 += "<path d='M306 402 L280 396 L290 418 Z' fill='#3a1a06'/>"
-    f2 += ("<path d='M214 430 L228 422 L242 434 L256 422 L270 434 L284 422 L298 430 L290 448 "
-           "L262 442 L250 452 L238 442 L212 448 Z' fill='#3a1a06'/>")
-    f2 += ("<path d='M214 430 L228 422 L242 434 L256 422 L270 434 L284 422 L298 430 L290 448 "
-           "L262 442 L250 452 L238 442 L212 448 Z' fill='#ffc45e' opacity='.35' filter='url(#b3)'/>")
+    # warm candle light rising from the pumpkin, kept under the chin
+    f2 += ("<ellipse cx='256' cy='420' rx='150' ry='96' fill='#ffb257' opacity='.18' filter='url(#b16)'/>")
+    # two bats above the brow, with a body, wings and a notch
+    def bat(cx, cy, s, flip=1):
+        g = (f"<g transform='translate({cx},{cy}) scale({s*flip},{s})'>"
+             f"<path d='M0 0 C-6 -7 -16 -10 -26 -6 C-20 -2 -16 3 -12 8 C-8 4 -4 3 0 4 "
+             f"C4 3 8 4 12 8 C16 3 20 -2 26 -6 C16 -10 6 -7 0 0 Z' fill='#22262c'/>"
+             f"<path d='M-26 -6 C-20 -2 -16 3 -12 8' fill='none' stroke='#3c424a' stroke-width='1.4' opacity='.7'/>"
+             f"<path d='M26 -6 C20 -2 16 3 12 8' fill='none' stroke='#3c424a' stroke-width='1.4' opacity='.7'/>"
+             f"<ellipse cx='0' cy='1' rx='3.4' ry='4.2' fill='#191d22'/>"
+             f"<circle cx='-1.2' cy='-1' r='.9' fill='#e8b04a'/><circle cx='1.2' cy='-1' r='.9' fill='#e8b04a'/>"
+             f"</g>")
+        return g
+    f2 += bat(120, 132, 1.05)
+    f2 += bat(392, 112, .85, -1)
+    # the pumpkin: on the rim, below the chin
+    pcx, pcy, prx, pry = 256, 436, 96, 46
+    ribs = []
+    for i in range(-3, 4):
+        ribs.append(i)
+    body = (f"M{pcx-prx} {pcy} C{pcx-prx} {pcy-pry} {pcx-prx*.5} {pcy-pry*1.25} {pcx} {pcy-pry*1.28} "
+            f"C{pcx+prx*.5} {pcy-pry*1.25} {pcx+prx} {pcy-pry} {pcx+prx} {pcy} "
+            f"C{pcx+prx} {pcy+pry*1.05} {pcx+prx*.5} {pcy+pry*1.2} {pcx} {pcy+pry*1.2} "
+            f"C{pcx-prx*.5} {pcy+pry*1.2} {pcx-prx} {pcy+pry*1.05} {pcx-prx} {pcy} Z")
+    f2 += shade(body, op=.28, blur='b6', dy=5)
+    f2 += piece(body, 'pumpkin', shadow=0, occ=0, hi=.42, sw=10)
+    # ribs: each one turns away from the light
+    f2 += f"<defs><clipPath id='pkclip'><path d='{body}'/></clipPath></defs>"
+    f2 += "<g clip-path='url(#pkclip)'>"
+    for i in range(1, 6):
+        x = pcx - prx + (2 * prx) * i / 6
+        f2 += f"<path d='M{f(x)} {f(pcy-pry*1.3)} C{f(x+3)} {f(pcy-pry*.3)} {f(x+3)} {f(pcy+pry*.6)} {f(x)} {f(pcy+pry*1.25)}' fill='none' stroke='#6d2f0d' stroke-width='5' opacity='.35'/>"
+        f2 += f"<path d='M{f(x+4)} {f(pcy-pry*1.3)} C{f(x+7)} {f(pcy-pry*.3)} {f(x+7)} {f(pcy+pry*.6)} {f(x+4)} {f(pcy+pry*1.25)}' fill='none' stroke='#ffc078' stroke-width='2.4' opacity='.30'/>"
+    f2 += "</g>"
     # stalk
-    f2 += piece("M246 366 C246 352 250 344 258 338 C266 344 268 352 266 366 Z", 'moss', shadow=4, occ=.3, hi=.4, sw=4)
-    # two bats
-    for (bx, by, s) in ((120, 120, 1.0), (392, 96, .8)):
-        f2 += (f"<path d='M{f(bx-26*s)} {f(by)} C{f(bx-16*s)} {f(by-14*s)} {f(bx-6*s)} {f(by-6*s)} {f(bx)} {f(by)} "
-               f"C{f(bx+6*s)} {f(by-6*s)} {f(bx+16*s)} {f(by-14*s)} {f(bx+26*s)} {f(by)} "
-               f"C{f(bx+14*s)} {f(by-2*s)} {f(bx+6*s)} {f(by+6*s)} {f(bx)} {f(by+10*s)} "
-               f"C{f(bx-6*s)} {f(by+6*s)} {f(bx-14*s)} {f(by-2*s)} {f(bx-26*s)} {f(by)} Z' fill='#15100c' opacity='.85'/>")
-    # dry leaves
-    for (lx, ly, s, rot) in ((92, 456, 26, -18), (424, 448, 22, 24), (150, 480, 18, 8)):
-        f2 += (f"<g transform='rotate({rot} {lx} {ly})'><path d='{leafd(lx, ly, s, s*.45)}' "
-               f"fill='url(#leaf)' opacity='.9'/></g>")
+    f2 += f"<path d='M{pcx-7} {f(pcy-pry*1.24)} C{pcx-9} {f(pcy-pry*1.5)} {pcx+4} {f(pcy-pry*1.56)} {pcx+7} {f(pcy-pry*1.3)} Z' fill='#5a4a2a'/>"
+    f2 += f"<path d='M{pcx-4} {f(pcy-pry*1.26)} C{pcx-5} {f(pcy-pry*1.46)} {pcx+2} {f(pcy-pry*1.5)} {pcx+4} {f(pcy-pry*1.3)}' fill='none' stroke='#8d7748' stroke-width='1.6' opacity='.6'/>"
+    # carved face, lit from inside
+    f2 += (f"<path d='M{pcx-44} {f(pcy-4)} L{pcx-30} {f(pcy-20)} L{pcx-16} {f(pcy-4)} Z' fill='#ffca6a' opacity='.95'/>")
+    f2 += (f"<path d='M{pcx+16} {f(pcy-4)} L{pcx+30} {f(pcy-20)} L{pcx+44} {f(pcy-4)} Z' fill='#ffca6a' opacity='.95'/>")
+    f2 += (f"<path d='M{pcx-40} {f(pcy+8)} C{pcx-20} {f(pcy+2)} {pcx+20} {f(pcy+2)} {pcx+40} {f(pcy+8)} "
+           f"L{pcx+34} {f(pcy+18)} L{pcx+22} {f(pcy+10)} L{pcx+10} {f(pcy+20)} L{pcx-2} {f(pcy+10)} "
+           f"L{pcx-14} {f(pcy+20)} L{pcx-26} {f(pcy+10)} L{pcx-40} {f(pcy+16)} Z' fill='#ffca6a' opacity='.95'/>")
+    f2 += (f"<g filter='url(#b6)' opacity='.55'><path d='M{pcx-44} {f(pcy-4)} L{pcx-30} {f(pcy-20)} L{pcx-16} {f(pcy-4)} Z' fill='#ffd98c'/>"
+           f"<path d='M{pcx+16} {f(pcy-4)} L{pcx+30} {f(pcy-20)} L{pcx+44} {f(pcy-4)} Z' fill='#ffd98c'/></g>")
+    # dry leaves at the foot
+    for (lx, ly, rot, s) in ((104, 462, -22, 1.0), (404, 458, 18, .9), (150, 476, 8, .7)):
+        f2 += (f"<g transform='rotate({rot} {lx} {ly})'><path d='{leafd(lx, ly, 34*s, 13*s)}' fill='url(#leaf)'/>"
+               f"<path d='{leafd(lx, ly, 34*s, 13*s)}' fill='none' stroke='#5c3510' stroke-width='1.2' opacity='.5'/>"
+               f"<path d='M{f(lx)} {f(ly)} L{f(lx-30*s)} {f(ly)}' stroke='#6b3f12' stroke-width='1.4' opacity='.55'/></g>")
     f2 += "</svg>"
     return dict(back=b, front=f2)
 
+
+# --------------------------------------------------------------------- spider
 def spider():
     b = head(palette())
-    hub = (74, 60)
-    spokes = [-4, 22, 48, 74, 100]
-    rs = [96, 150, 204, 250]
-    pts = {(a, r): (hub[0] + r * math.cos(math.radians(a)), hub[1] + r * math.sin(math.radians(a)))
-           for a in spokes for r in rs}
-    for i in range(len(spokes) - 1):
-        for j, r in enumerate(rs):
-            p, q = pts[(spokes[i], r)], pts[(spokes[i + 1], r)]
-            mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
-            cx, cy = mx + (hub[0] - mx) * .14, my + (hub[1] - my) * .14
-            b += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
-                  f"stroke='#8b8272' stroke-width='{1.3 + .22*j:.2f}' opacity='{.62 - .06*j:.2f}'/>")
-    for a in spokes:
-        p, q = pts[(a, rs[0])], pts[(a, rs[-1])]
-        b += f"<path d='M{f(p[0])} {f(p[1])} L{f(q[0])} {f(q[1])}' fill='none' stroke='#8b8272' stroke-width='1.7' opacity='.6'/>"
-    for (x, y) in (pts[(22, 150)], pts[(48, 204)], pts[(22, 250)], pts[(74, 150)]):
-        b += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.6' fill='#ffffff' opacity='.8'/>"
-    b += "</svg>"
-    d = palette()
-    f2 = head(d)
-    f2 += "<defs><clipPath id='browclip'><rect x='0' y='0' width='512' height='206'/></clipPath></defs>"
-    # the web where it drapes over the hair, clipped so it never crosses the face
-    hub = (74, 60)
-    spokes2 = [-6, 20, 46, 72]
-    rings2 = [104, 150, 196, 242]
+    # the web lives in the margin: anchored on the rim and the top corner
+    hub = (52, 44)
+    spokes = [-8, 16, 40, 64]
+    rs = [188, 224, 260, 296]
     def sp(a, r):
         return (hub[0] + r * math.cos(math.radians(a)), hub[1] + r * math.sin(math.radians(a)))
-    web = "<g clip-path='url(#browclip)'>"
-    for a in spokes2:
-        p0, p1 = sp(a, rings2[0]), sp(a, rings2[-1])
-        web += (f"<path d='M{f(p0[0])} {f(p0[1])} L{f(p1[0])} {f(p1[1])}' fill='none' "
-                f"stroke='#efe9da' stroke-width='1.5' opacity='.55'/>")
-    for i in range(len(spokes2) - 1):
-        for j, r in enumerate(rings2):
-            p, q = sp(spokes2[i], r), sp(spokes2[i + 1], r)
+    for a in spokes:
+        p0, p1 = sp(a, rs[0]), sp(a, rs[-1])
+        b += (f"<path d='M{f(p0[0])} {f(p0[1])} L{f(p1[0])} {f(p1[1])}' fill='none' "
+              f"stroke='#6f6656' stroke-width='2.3' opacity='.85'/>")
+    for i in range(len(spokes) - 1):
+        for j, r in enumerate(rs):
+            p, q = sp(spokes[i], r), sp(spokes[i + 1], r)
             mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
             cx, cy = mx + (hub[0] - mx) * .16, my + (hub[1] - my) * .16
-            web += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
-                    f"stroke='#efe9da' stroke-width='{1.1 + .18*j:.2f}' opacity='{.46 - .05*j:.2f}'/>")
-    for r in (150, 196):
-        for a in spokes2[1:3]:
+            b += (f"<path d='M{f(p[0])} {f(p[1])} Q{f(cx)} {f(cy)} {f(q[0])} {f(q[1])}' fill='none' "
+                  f"stroke='#6f6656' stroke-width='{1.8 + .22*j:.2f}' opacity='{.78 - .09*j:.2f}'/>")
+    for r in (224, 260):
+        for a in spokes[1:3]:
             x, y = sp(a, r)
-            web += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.2' fill='#ffffff' opacity='.75'/>"
-    web += "</g>"
-    f2 += web
-    sx, sy = 404, 150
-    f2 += f"<path d='M{sx} 24 C{sx-4} 70 {sx+4} 110 {sx} 138' fill='none' stroke='#efe9da' stroke-width='1.6' opacity='.75'/>"
-    for (ax, ay, bx2, by2, cx2, cy2) in ((-8, -4, -20, -14, -28, -2), (-9, 2, -24, 0, -32, 10),
-                                          (-8, 8, -20, 14, -26, 26), (-5, 12, -12, 22, -11, 32)):
-        f2 += (f"<path d='M{f(sx+ax)} {f(sy+ay)} L{f(sx+bx2)} {f(sy+by2)} L{f(sx+cx2)} {f(sy+cy2)}' fill='none' "
-               f"stroke='#191715' stroke-width='2.2' stroke-linecap='round'/>")
-        f2 += (f"<path d='M{f(sx-ax)} {f(sy+ay)} L{f(sx-bx2)} {f(sy+by2)} L{f(sx-cx2)} {f(sy+cy2)}' fill='none' "
-               f"stroke='#191715' stroke-width='2.2' stroke-linecap='round'/>")
-    f2 += f"<g filter='url(#b3)' opacity='.45'><ellipse cx='{sx+3}' cy='{sy+9}' rx='14' ry='11' fill='#000'/></g>"
-    f2 += f"<ellipse cx='{sx}' cy='{sy+3}' rx='12' ry='10.5' fill='url(#lacquer)'/>"
-    f2 += f"<circle cx='{sx}' cy='{sy-8}' r='6.4' fill='url(#lacquer)'/>"
-    f2 += f"<path d='M{sx-10} {sy-3} A11 11 0 0 1 {sx+2} {sy-11}' fill='none' stroke='#efe7d6' stroke-width='1.6' opacity='.6'/>"
+            b += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.4' fill='#ffffff' opacity='.7'/>"
+    b += "</svg>"
+
+    d = palette()
+    f2 = head(d)
+    # the thread, from the top edge of the square down to the spider on the rim
+    sx, sy = 396, 246
+    f2 += f"<path d='M{sx} 8 C{sx-5} 70 {sx+4} 160 {sx} {sy-16}' fill='none' stroke='#efe9da' stroke-width='1.8' opacity='.8'/>"
+    f2 += f"<path d='M{sx+1} 8 C{sx-4} 70 {sx+5} 160 {sx+1} {sy-16}' fill='none' stroke='#8b8272' stroke-width='1' opacity='.5'/>"
+    # the spider: abdomen, head, eight legs with joints
+    f2 += f"<g filter='url(#b3)' opacity='.4'><ellipse cx='{sx+2}' cy='{sy+10}' rx='15' ry='11' fill='#000'/></g>"
+    legs = ((-6, -2, -18, -14, -30, -6), (-7, 2, -22, -2, -34, 6),
+            (-6, 6, -18, 14, -26, 26), (-4, 9, -12, 20, -14, 30))
+    for (ax, ay, bx2, by2, cx2, cy2) in legs:
+        for sgn in (1, -1):
+            f2 += (f"<path d='M{f(sx+sgn*ax)} {f(sy+ay)} L{f(sx+sgn*bx2)} {f(sy+by2)} L{f(sx+sgn*cx2)} {f(sy+cy2)}' "
+                   f"fill='none' stroke='#15130f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/>")
+            f2 += (f"<path d='M{f(sx+sgn*ax)} {f(sy+ay)} L{f(sx+sgn*bx2)} {f(sy+by2)}' "
+                   f"fill='none' stroke='#4a453a' stroke-width='1' opacity='.6'/>")
+    f2 += f"<ellipse cx='{sx}' cy='{sy+4}' rx='13' ry='11' fill='#1b1814'/>"
+    f2 += f"<ellipse cx='{sx-3}' cy='{sy+1}' rx='7' ry='6' fill='#2a2620' opacity='.9'/>"
+    f2 += f"<circle cx='{sx}' cy='{sy-8}' r='6.6' fill='#211d18'/>"
+    f2 += f"<path d='M{sx-9} {sy-3} A10 10 0 0 1 {sx+1} {sy-12}' fill='none' stroke='#8f8a7d' stroke-width='1.6' opacity='.5'/>"
+    f2 += f"<circle cx='{sx-2.4}' cy='{sy-9.5}' r='1.1' fill='#d8cfae'/><circle cx='{sx+2.4}' cy='{sy-9.5}' r='1.1' fill='#d8cfae'/>"
     f2 += "</svg>"
     return dict(back=b, front=f2)
 

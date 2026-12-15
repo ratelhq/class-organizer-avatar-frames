@@ -10,6 +10,10 @@ C, R = 256.0, 225.0
 def palette():
     d = blurs()
     d += grainy('gGrain', 1.5, 7, .12, 4)
+    d += ("<filter id='soft1' x='-8%' y='-8%' width='116%' height='116%'>"
+          "<feGaussianBlur stdDeviation='.85'/></filter>")
+    d += ("<filter id='soft2' x='-8%' y='-8%' width='116%' height='116%'>"
+          "<feGaussianBlur stdDeviation='1.4'/></filter>")
     d += lg("stone", 60, 40, 460, 480, [(0, "#9a958b", None), (.3, "#7c776e", None), (.7, "#5a564f", None), (1, "#3b3833", None)])
     d += lg("iron", 60, 40, 460, 480, [(0, "#454b52", None), (.32, "#2b3138", None), (.72, "#171c21", None), (1, "#0a0d10", None)])
     d += lg("steel", 60, 40, 460, 480, [(0, "#f2f6f9", None), (.3, "#d3dae0", None), (.66, "#a3acb5", None), (1, "#6f777e", None)])
@@ -35,7 +39,7 @@ def palette():
 
 _pid = [0]
 
-def piece(path, gid, shadow=7, occ=.42, hi=.5, lo=.32, sw=8, dx=-2.5, dy=-2.5, grain=True):
+def piece(path, gid, shadow=0, occ=.42, hi=.5, lo=.32, sw=8, dx=-2.5, dy=-2.5, grain=True, soft=1):
     """Four layers: contact shadow, base gradient, upper-left highlight, lower-right occlusion."""
     _pid[0] += 1
     cid = "cp%d" % _pid[0]
@@ -48,6 +52,8 @@ def piece(path, gid, shadow=7, occ=.42, hi=.5, lo=.32, sw=8, dx=-2.5, dy=-2.5, g
           f"transform='translate({dx},{dy})'/>"
           f"<path d='{path}' fill='none' stroke='#000000' stroke-width='{sw}' opacity='{lo}' "
           f"transform='translate({-dx*1.1},{-dy*1.1})'/></g>")
+    if soft:
+        s = f"<g filter='url(#soft{soft})'>" + s + "</g>"
     return s
 
 def shade(path, op=.28, blur='b10', dx=0, dy=10, fill='#000'):

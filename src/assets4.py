@@ -48,7 +48,7 @@ def lofi():
     b += "</svg>"
 
     # ---------------- front: the band and the two cups
-    band = ink_arc(198, 342, 152, 33, 33, wob=0.12, steps=72)
+    band = ink_arc(198, 342, 150, 26, 26, wob=0.12, steps=72)
     d2 = blurs() + grainy('gPlas', 1.4, 7, .09, 3) + grainy('gAlu', 2.2, 9, .15, 3)
     d2 += lg("plas", 110, 60, 400, 330, [(0, "#ffffff", None), (0.32, "#f4f6f8", None),
                                          (0.66, "#e0e5ea", None), (0.88, "#c6cdd4", None), (1, "#a3acb5", None)])
@@ -74,11 +74,11 @@ def lofi():
            f"stroke='#7d858c' stroke-width='1.6' opacity='.35'/>")
     # yoke stubs where the band meets each cup
     for a in (204, 336):
-        x, y = pol(a, 147)
+        x, y = pol(a, 112)
         f2 += (f"<path d='M{f(x-9)} {f(y-16)} L{f(x+9)} {f(y-16)} L{f(x+8)} {f(y+12)} L{f(x-8)} {f(y+12)} Z' "
                f"fill='url(#aluSoft)' opacity='.95'/>")
     for a, flip in ((204, -1), (336, 1)):
-        x, y = pol(a, 147)
+        x, y = pol(a, 112)
         f2 += _cup(x, y, flip, d2)
     f2 += "</svg>"
 
