@@ -235,9 +235,13 @@ def halloween():
 def spider():
     b = head(palette())
     # the web lives in the margin: anchored on the rim and the top corner
-    hub = (52, 44)
-    spokes = [-8, 16, 40, 64]
-    rs = [188, 224, 260, 296]
+    # clipped to the margin band, so the web can never cross the hair or the face
+    b += ("<defs><clipPath id='marginclip'><path clip-rule='evenodd' d='M0 0 H512 V512 H0 Z "
+          "M256 256 m-225 0 a225 225 0 1 0 450 0 a225 225 0 1 0 -450 0 Z'/></clipPath></defs>")
+    b += "<g clip-path='url(#marginclip)'>"
+    hub = (26, 22)
+    spokes = [-2, 12, 26, 40, 54]
+    rs = [214, 252, 290, 328, 366]
     def sp(a, r):
         return (hub[0] + r * math.cos(math.radians(a)), hub[1] + r * math.sin(math.radians(a)))
     for a in spokes:
@@ -255,7 +259,7 @@ def spider():
         for a in spokes[1:3]:
             x, y = sp(a, r)
             b += f"<circle cx='{f(x)}' cy='{f(y)}' r='2.4' fill='#ffffff' opacity='.7'/>"
-    b += "</svg>"
+    b += "</g></svg>"
 
     d = palette()
     f2 = head(d)
